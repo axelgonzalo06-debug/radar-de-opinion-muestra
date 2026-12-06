@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar de Opinión · Prueba en vivo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<style>
+:root{
+  --bg:#f5f7f6; --panel:#ffffff; --ink:#15201d; --muted:#5f6d69; --line:#dce3e0; --soft:#eef2f0;
+  --accent:#0e6655; --accent-ink:#ffffff; --accent-soft:#dff0eb;
+  --crit:#b93c0b; --crit-soft:#fbeadf; --norm:#2b5b9e; --norm-soft:#e6edf8;
+  --up:#b93c0b; --down:#1f7a4c; --flat:#5f6d69;
+  --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-quote:"Source Serif 4",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1513; --panel:#161e1b; --ink:#e3ebe8; --muted:#94a29d; --line:#26322e; --soft:#1c2623;
+  --accent:#4cc0a6; --accent-ink:#0b1310; --accent-soft:#16352e;
+  --crit:#f08a5d; --crit-soft:#3a2117; --norm:#86aee8; --norm-soft:#1b2940;
+  --up:#f08a5d; --down:#5fcf95; --flat:#94a29d; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.envoltura{max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.aviso-muestra{background:var(--crit-soft);font-size:13px;border-bottom:1px solid var(--line)}
+.aviso-muestra .envoltura{display:flex;gap:10px;align-items:center;padding-top:7px;padding-bottom:7px}
+.aviso-muestra b{color:var(--crit);font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .envoltura{display:flex;align-items:center;gap:10px;height:56px}
+.marca{font-weight:700;font-size:17px;display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+.punto{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.punto.on{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 7px transparent}}
+.estado{font:12px var(--f-mono);color:var(--muted)}
+.top .volver{margin-left:auto;color:var(--muted);text-decoration:none;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;padding:10px 18px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.chico{padding:7px 12px;font-size:14px}
+main{padding:22px 0 80px}
+
+/* Antes de empezar */
+.antes{max-width:560px;margin:28px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+.antes .rot{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--crit)}
+.antes h1{margin:8px 0 12px;font-size:26px;letter-spacing:-.02em}
+.antes p{margin:0 0 14px;font-size:16.5px}
+.antes .chico{color:var(--muted);font-size:14px}
+.antes .btn{width:100%;padding:13px;font-size:16.5px;margin-top:6px}
+
+/* Barra de la prueba */
+.barra{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.barra h2{margin:0;font-size:20px;letter-spacing:-.01em}
+.contador{font:12.5px var(--f-mono);color:var(--muted)}
+.barra .acciones{margin-left:auto;display:flex;gap:6px}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 4px}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:4px;height:14px;border-radius:2px;background:var(--line);display:inline-block}
+.leyenda .c i{background:var(--crit)} .leyenda .n i{background:var(--norm)}
+.esperando{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;padding:12px 2px}
+.dia{font:600 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.lista{display:flex;flex-direction:column;gap:9px}
+
+/* Publicación */
+.pub{display:grid;grid-template-columns:4px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;animation:entra .45s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(-8px)}}
+.pub.nueva{box-shadow:0 0 0 2px var(--accent-soft)}
+.pub>.franja{background:var(--line)}
+.pub.critica>.franja{background:var(--crit)} .pub.normal>.franja{background:var(--norm)}
+.pub .cuerpo{padding:13px 16px 14px;min-width:0}
+.cab{display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+.hora{font:500 13px var(--f-mono)}
+.quien{font-weight:600}
+.usuario,.cargo{color:var(--muted);font-size:13px}
+.ficticio{font:500 10.5px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:5px;padding:1px 6px}
+.texto{font:17px/1.45 var(--f-quote);margin:8px 0 6px;overflow-wrap:anywhere}
+.res{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:12.5px;padding:2px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.tag.pais{background:var(--soft);color:var(--muted)}
+.tag.critica{background:var(--crit-soft);color:var(--crit);font-weight:600}
+.tag.normal{background:var(--norm-soft);color:var(--norm);font-weight:600}
+.tag.sin{background:var(--soft);color:var(--muted)}
+.pron{font:500 12.5px var(--f-mono);padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
+.pron.up{color:var(--up)} .pron.down{color:var(--down)} .pron.flat{color:var(--flat)}
+
+/* Aviso emergente */
+.toast{position:fixed;z-index:20;right:max(20px,env(safe-area-inset-right));bottom:24px;width:min(360px,calc(100vw - 32px));display:flex;gap:11px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 13px;box-shadow:0 14px 34px -16px rgba(0,0,0,.45);animation:baja .35s ease-out}
+@keyframes baja{from{opacity:0;transform:translateY(10px)}}
+.toast .ico{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;background:var(--crit-soft);color:var(--crit)}
+.toast.normal .ico{background:var(--norm-soft);color:var(--norm)}
+.toast b{display:block;font-size:14px}
+.toast>div>span{color:var(--muted);font-size:13px;display:block}
+.toast .ficticio{display:inline}
+
+/* Final */
+.final{margin-top:20px;background:var(--accent-soft);border-radius:14px;padding:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.final b{display:block;font-size:17px}
+.final span{color:var(--muted)}
+.pendiente{color:var(--crit);font-family:var(--f-mono);font-size:.92em}
+@media (max-width:560px){
+  .toast{bottom:auto;top:10px;right:16px}
+  .leyenda{gap:4px 12px;font-size:12.5px}
+  .barra .acciones{margin-left:0;width:100%}
+  .barra .acciones .btn{flex:1}
+  .top .volver span{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="aviso-muestra" role="note"><div class="envoltura"><b>Muestra</b><span>Mensajes y personas inventados. No representan opiniones reales.</span></div></div>
+<header class="top">
+  <div class="envoltura">
+    <a class="marca" href="./"><span class="punto" id="punto"></span>Radar de Opinión</a>
+    <span class="estado" id="estado">prueba</span>
+    <a class="volver" href="./">← <span>Volver a la portada</span></a>
+  </div>
+</header>
+
+<main class="envoltura">
+  <section class="antes" id="antes">
+    <span class="rot">Antes de empezar</span>
+    <h1>Así vas a ver los avisos</h1>
+    <p>Esto es una demostración. Los mensajes que vas a ver son inventados y las personas no existen: sirven para mostrarte cómo te llegarían los avisos. En la versión completa, los avisos son publicaciones reales de los referentes que elijas, en el momento en que las publican.</p>
+    <p class="chico">Subí el volumen: los avisos importantes suenan.</p>
+    <button class="btn" id="empezar" type="button">Entendido, empezar la prueba</button>
+  </section>
+
+  <section id="prueba" hidden>
+    <div class="barra">
+      <h2>En vivo</h2>
+      <span class="contador" id="contador"></span>
+      <div class="acciones">
+        <button class="btn sec chico" id="pausa" type="button">Pausar</button>
+        <button class="btn sec chico" id="reiniciar" type="button">Volver a empezar</button>
+      </div>
+    </div>
+    <div class="leyenda" aria-label="Qué significa cada color">
+      <span class="c"><i></i>Crítica: suena y aparece primero</span>
+      <span class="n"><i></i>Alerta: suena más suave</span>
+      <span><i></i>Sin aviso: se guarda para buscar</span>
+    </div>
+    <div class="esperando" id="esperando"><span class="punto on"></span><span id="txtEsperando">Esperando el primer mensaje…</span></div>
+    <div class="dia" id="dia"></div>
+    <div class="lista" id="lista" aria-live="polite"></div>
+    <div class="final" id="final" hidden>
+      <div><b>Esa fue la prueba.</b><span>¿Querés la versión completa, con los referentes que elijas?<span data-si-contacto> Escribinos.</span></span></div>
+      <a class="btn" data-contacto-link data-si-contacto href="#"><span data-contacto></span></a>
+    </div>
+  </section>
+</main>
+
+<script>
+const ZONA = "America/Montevideo";
+const CADA_MS = 5000;           // un mensaje cada 5 segundos
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const NIVEL = { critica: "Crítica", normal: "Alerta" };
+const FLECHA = { sube: ["up", "↑ sube"], baja: ["down", "↓ baja"], se_mantiene: ["flat", "→ se mantiene"] };
+const POSTURA = { a_favor: "a favor", en_contra: "en contra", neutral: "neutral", alerta: "advierte un riesgo" };
+
+const CONTACTO = "";
+for (const el of document.querySelectorAll("[data-contacto]")) el.textContent = CONTACTO;
+for (const a of document.querySelectorAll("[data-contacto-link]")) a.href = "mailto:" + CONTACTO;
+if (!CONTACTO) for (const el of document.querySelectorAll("[data-si-contacto]")) el.remove();
+
+let datos = null, i = 0, reloj = null, pausado = false, audio = null, sinLeer = 0;
+const titulo = document.title;
+const cargar = fetch("mensajes.json").then((r) => r.json()).then((j) => (datos = j));
+
+$("#dia").textContent = "Hoy · " + new Intl.DateTimeFormat("es-UY", { timeZone: ZONA, weekday: "long", day: "numeric", month: "long" }).format(new Date());
+
+function sonar(nivel) {
+  if (!audio) return;
+  const notas = nivel === "critica" ? [880, 1175] : [660];
+  notas.forEach((f, k) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + k * 0.16;
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.3);
+  });
+}
+
+function avisar(m) {
+  const tema = datos.temas[m.temas[0]] || "Economía";
+  const t = document.createElement("div");
+  t.className = "toast " + m.nivel; t.setAttribute("role", "status");
+  t.innerHTML = `<span class="ico">${m.nivel === "critica" ? "!" : "i"}</span><div><b>${NIVEL[m.nivel]} · ${esc(tema)}</b><span>${esc(m.nombre)} <span class="ficticio">${esc(m.etiqueta)}</span> habló de ${esc(tema.toLowerCase())}</span></div>`;
+  document.body.append(t);
+  setTimeout(() => t.remove(), 4200);
+  sonar(m.nivel);
+  if (document.hidden) document.title = `(${++sinLeer}) ${titulo}`;
+  try {
+    if ("Notification" in window && Notification.permission === "granted" && document.hidden)
+      new Notification(`${NIVEL[m.nivel]} · ${tema} (muestra)`, { body: `${m.nombre} (${m.etiqueta}): ${m.texto.slice(0, 110)}…`, tag: m.id });
+  } catch {}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { sinLeer = 0; document.title = titulo; } });
+
+function tarjeta(m) {
+  const hora = new Intl.DateTimeFormat("es-UY", { timeZone: ZONA, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
+  const otroPais = !m.paises.includes("Uruguay");
+  const etqNivel = m.nivel === "critica" || m.nivel === "normal"
+    ? `<span class="tag ${m.nivel}">${NIVEL[m.nivel]}</span>`
+    : `<span class="tag sin">${otroPais ? "Otro país · sin aviso" : "Sin aviso"}</span>`;
+  const prons = m.pronosticos.filter((p) => FLECHA[p.direccion])
+    .map((p) => `<span class="pron ${FLECHA[p.direccion][0]}">${esc(datos.temas[p.tema] || p.tema)} ${FLECHA[p.direccion][1]}</span>`).join("");
+  const el = document.createElement("article");
+  el.className = `pub nueva ${m.nivel === "critica" || m.nivel === "normal" ? m.nivel : ""}`;
+  el.innerHTML = `<div class="franja"></div><div class="cuerpo">
+    <div class="cab"><span class="hora">${hora}</span><span class="quien">${esc(m.nombre)}</span><span class="usuario">@${esc(m.usuario)} · X</span><span class="ficticio">${esc(m.etiqueta)}</span></div>
+    <div class="cargo">${esc(m.cargo)}</div>
+    <p class="texto">${esc(m.texto)}</p>
+    <p class="res">${esc(m.resumen)} · postura: ${POSTURA[m.postura] || m.postura}</p>
+    <div class="tags">${etqNivel}${m.temas.map((t) => `<span class="tag">${esc(datos.temas[t] || t)}</span>`).join("")}${m.paises.map((p) => `<span class="tag pais">${esc(p)}</span>`).join("")}${prons}</div>
+  </div>`;
+  setTimeout(() => el.classList.remove("nueva"), 3000);
+  return el;
+}
+
+function siguiente() {
+  if (pausado) return;
+  if (i >= datos.mensajes.length) return terminar();
+  const m = datos.mensajes[i++];
+  $("#lista").prepend(tarjeta(m));
+  if (m.nivel === "critica" || m.nivel === "normal") avisar(m);
+  $("#contador").textContent = `${i} de ${datos.mensajes.length}`;
+  $("#txtEsperando").textContent = i < datos.mensajes.length ? "Esperando el próximo mensaje…" : "";
+  if (i >= datos.mensajes.length) terminar();
+}
+
+function terminar() {
+  clearInterval(reloj); reloj = null;
+  $("#esperando").hidden = true; $("#final").hidden = false;
+  $("#punto").classList.remove("on"); $("#estado").textContent = "prueba terminada";
+  $("#pausa").disabled = true;
+}
+
+function arrancar() {
+  i = 0; pausado = false; $("#lista").innerHTML = ""; $("#final").hidden = true; $("#esperando").hidden = false;
+  $("#txtEsperando").textContent = "Esperando el primer mensaje…"; $("#contador").textContent = `0 de ${datos.mensajes.length}`;
+  $("#pausa").disabled = false; $("#pausa").textContent = "Pausar";
+  $("#punto").classList.add("on"); $("#estado").textContent = "en vivo · prueba";
+  clearInterval(reloj);
+  setTimeout(siguiente, 1500);
+  reloj = setInterval(siguiente, CADA_MS);
+}
+
+$("#empezar").addEventListener("click", async () => {
+  try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch {}
+  await cargar;
+  $("#antes").hidden = true; $("#prueba").hidden = false;
+  arrancar();
+});
+$("#pausa").addEventListener("click", () => {
+  pausado = !pausado;
+  $("#pausa").textContent = pausado ? "Seguir" : "Pausar";
+  $("#punto").classList.toggle("on", !pausado);
+  $("#estado").textContent = pausado ? "en pausa" : "en vivo · prueba";
+  $("#txtEsperando").textContent = pausado ? "En pausa." : "Esperando el próximo mensaje…";
+});
+$("#reiniciar").addEventListener("click", arrancar);
+</script>
+</body>
+</html>

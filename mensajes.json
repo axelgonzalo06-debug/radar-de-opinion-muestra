@@ -1,0 +1,272 @@
+{
+  "nota": "Mensajes y personas INVENTADOS para la muestra. Clasificados una vez con Claude.",
+  "clasificado": "2026-12-04T18:07:54.285Z",
+  "temas": {
+    "banco_central": "Banco Central",
+    "politica_monetaria": "Política monetaria",
+    "inflacion": "Inflación",
+    "crecimiento": "Crecimiento económico y PIB",
+    "regulacion_financiera": "Regulación y supervisión financiera",
+    "lavado_activos": "Lavado de activos",
+    "pesos_vs_dolares": "Invertir en pesos o en dólares",
+    "desdolarizacion": "Desdolarización",
+    "creditos": "Créditos",
+    "sistema_pagos": "Sistema de pagos",
+    "dolar": "Dólar y tipo de cambio",
+    "irpf": "IRPF",
+    "nuevos_impuestos": "Nuevos impuestos",
+    "fiscal": "Déficit y gasto público"
+  },
+  "mensajes": [
+    {
+      "id": "m1",
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "texto": "El dato de inflación de hoy ya incorpora el piso del dólar. Si el tipo de cambio rebota en el primer trimestre, el traslado a precios puede sorprender al alza. Ojo con eso.",
+      "temas": [
+        "inflacion",
+        "dolar"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "inflacion",
+          "direccion": "sube"
+        },
+        {
+          "tema": "dolar",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Aznárez sostiene que el dato de inflación de hoy ya refleja el piso del dólar y advierte que, si el tipo de cambio rebota en el primer trimestre, el traslado a precios puede sorprender al alza.",
+      "nivel": "critica"
+    },
+    {
+      "id": "m2",
+      "nombre": "Renata Quiñones",
+      "cargo": "Periodista económica",
+      "etiqueta": "ficticia",
+      "usuario": "renaquinones_ej",
+      "texto": "Fuentes del mercado esperan que en la próxima reunión de política monetaria se mantenga la tasa, aunque con un comunicado más duro.",
+      "temas": [
+        "politica_monetaria",
+        "banco_central"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "politica_monetaria",
+          "direccion": "se_mantiene"
+        },
+        {
+          "tema": "banco_central",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Según fuentes del mercado que cita la autora, en la próxima reunión de política monetaria se espera que la tasa se mantenga, pero con un comunicado más duro.",
+      "nivel": "critica"
+    },
+    {
+      "id": "m3",
+      "nombre": "Joaquín Lesca",
+      "cargo": "Diputado",
+      "etiqueta": "ficticio",
+      "usuario": "jlesca_ej",
+      "texto": "Gravar los depósitos de los uruguayos en el exterior es un impuesto nuevo, se lo llame como se lo llame. Vamos a votar en contra.",
+      "temas": [
+        "nuevos_impuestos"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "en_contra",
+      "pronosticos": [
+        {
+          "tema": "nuevos_impuestos",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Lesca dice que gravar los depósitos de los uruguayos en el exterior es un impuesto nuevo, aunque se le ponga otro nombre, y anuncia que van a votar en contra.",
+      "nivel": "critica"
+    },
+    {
+      "id": "m4",
+      "nombre": "Bruno Telechea",
+      "cargo": "Analista de mercados, Mirador Finanzas",
+      "etiqueta": "ficticio",
+      "usuario": "btelechea_ej",
+      "texto": "Con la tasa real en pesos todavía alta, ahorrar en pesos le ganó al dólar en lo que va del año. La desdolarización no se decreta: se gana con rendimiento y credibilidad.",
+      "temas": [
+        "pesos_vs_dolares",
+        "desdolarizacion"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "a_favor",
+      "pronosticos": [
+        {
+          "tema": "pesos_vs_dolares",
+          "direccion": "sin_pronostico"
+        },
+        {
+          "tema": "desdolarizacion",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Telechea afirma que, con la tasa real en pesos todavía alta, en lo que va del año ahorrar en pesos rindió más que el dólar, y sostiene que la desdolarización no se impone por decreto sino que se logra con rendimiento y credibilidad.",
+      "nivel": "critica"
+    },
+    {
+      "id": "m5",
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "texto": "Argentina: la inflación de este mes va a cerrar arriba de lo esperado y el dólar paralelo ya lo viene anticipando.",
+      "temas": [
+        "inflacion",
+        "dolar"
+      ],
+      "paises": [
+        "Argentina"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "inflacion",
+          "direccion": "sube"
+        },
+        {
+          "tema": "dolar",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Aznárez afirma que en Argentina la inflación de este mes va a cerrar por encima de lo esperado y que el dólar paralelo ya lo viene anticipando.",
+      "nivel": null
+    },
+    {
+      "id": "m6",
+      "nombre": "Sofía Echart",
+      "cargo": "Docente de finanzas",
+      "etiqueta": "ficticia",
+      "usuario": "sofiaechart_ej",
+      "texto": "Las transferencias instantáneas entre bancos ya superan a los cheques en volumen. Falta resolver las comisiones que pagan los comercios chicos.",
+      "temas": [
+        "sistema_pagos"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "sistema_pagos",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Sofía Echart afirma que las transferencias instantáneas entre bancos ya superan a los cheques en volumen, pero que todavía falta resolver las comisiones que pagan los comercios chicos.",
+      "nivel": "normal"
+    },
+    {
+      "id": "m7",
+      "nombre": "Joaquín Lesca",
+      "cargo": "Diputado",
+      "etiqueta": "ficticio",
+      "usuario": "jlesca_ej",
+      "texto": "El déficit fiscal no baja solo. Sin una regla de gasto creíble, el año que viene va a ser más alto que este.",
+      "temas": [
+        "fiscal"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "fiscal",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Lesca advierte que el déficit fiscal no va a bajar solo y que, sin una regla de gasto creíble, el año que viene va a ser más alto que este.",
+      "nivel": "silenciosa"
+    },
+    {
+      "id": "m8",
+      "nombre": "Renata Quiñones",
+      "cargo": "Periodista económica",
+      "etiqueta": "ficticia",
+      "usuario": "renaquinones_ej",
+      "texto": "Los bancos reportan más pedidos de créditos al consumo en el último mes. Las tasas bajaron un poco y la demanda respondió enseguida.",
+      "temas": [
+        "creditos"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "creditos",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Renata Quiñones afirma que en el último mes los bancos recibieron más pedidos de créditos al consumo, porque las tasas bajaron un poco y la demanda respondió enseguida.",
+      "nivel": "normal"
+    },
+    {
+      "id": "m9",
+      "nombre": "Bruno Telechea",
+      "cargo": "Analista de mercados, Mirador Finanzas",
+      "etiqueta": "ficticio",
+      "usuario": "btelechea_ej",
+      "texto": "El PIB del trimestre va a mostrar una economía que crece poco. Mi estimación: el crecimiento se mantiene cerca del 1% el resto del año.",
+      "temas": [
+        "crecimiento"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "crecimiento",
+          "direccion": "se_mantiene"
+        }
+      ],
+      "resumen": "Telechea dice que el PIB del trimestre va a mostrar una economía que crece poco y estima que el crecimiento se va a mantener cerca del 1% el resto del año.",
+      "nivel": "normal"
+    },
+    {
+      "id": "m10",
+      "nombre": "Sofía Echart",
+      "cargo": "Docente de finanzas",
+      "etiqueta": "ficticia",
+      "usuario": "sofiaechart_ej",
+      "texto": "Bien que se actualice la franja exenta del IRPF. Era un reclamo justo y le devuelve algo de ingreso a la clase media.",
+      "temas": [
+        "irpf"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "a_favor",
+      "pronosticos": [
+        {
+          "tema": "irpf",
+          "direccion": "baja"
+        }
+      ],
+      "resumen": "Sofía Echart celebra que se actualice la franja exenta del IRPF, dice que era un reclamo justo y que le devuelve algo de ingreso a la clase media.",
+      "nivel": "normal"
+    }
+  ]
+}

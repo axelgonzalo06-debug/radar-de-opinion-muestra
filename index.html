@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar de Opinión · Muestra</title>
+<meta name="description" content="Radar de Opinión sigue lo que dicen los referentes de la economía uruguaya en X, lo ordena por tema y te avisa al instante. Muestra gratuita con datos de ejemplo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Mismos colores y tipografías que la aplicación (public/index.html), para que portada y app se vean como una sola cosa. */
+:root{
+  --bg:#f5f7f6; --panel:#ffffff; --ink:#15201d; --muted:#5f6d69; --line:#dce3e0; --soft:#eef2f0;
+  --accent:#0e6655; --accent-ink:#ffffff; --accent-soft:#dff0eb;
+  --crit:#b93c0b; --crit-soft:#fbeadf; --norm:#2b5b9e; --norm-soft:#e6edf8;
+  --up:#b93c0b; --down:#1f7a4c; --flat:#5f6d69;
+  --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-quote:"Source Serif 4",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1513; --panel:#161e1b; --ink:#e3ebe8; --muted:#94a29d; --line:#26322e; --soft:#1c2623;
+  --accent:#4cc0a6; --accent-ink:#0b1310; --accent-soft:#16352e;
+  --crit:#f08a5d; --crit-soft:#3a2117; --norm:#86aee8; --norm-soft:#1b2940;
+  --up:#f08a5d; --down:#5fcf95; --flat:#94a29d; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.envoltura{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+
+/* Aviso de muestra */
+.aviso-muestra{background:var(--crit-soft);color:var(--ink);font-size:13.5px;border-bottom:1px solid var(--line)}
+.aviso-muestra .envoltura{display:flex;gap:10px;align-items:center;padding-top:8px;padding-bottom:8px}
+.aviso-muestra b{color:var(--crit);font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+/* Barra superior */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .envoltura{display:flex;align-items:center;gap:12px;height:60px}
+.marca{font-weight:700;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.punto{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.etq-muestra{font:500 11px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:18px}
+.top nav a.link{color:var(--muted);text-decoration:none;font-size:14.5px}
+.top nav a.link:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;padding:10px 18px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.grande{padding:13px 22px;font-size:16.5px}
+
+/* Portada */
+.portada{padding:64px 0 56px}
+.portada .envoltura{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.sobre{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;font-weight:700}
+h1 em{font-family:var(--f-quote);font-style:italic;font-weight:400;color:var(--accent)}
+.bajada{font-size:18px;color:var(--muted);margin:0 0 28px;max-width:34em}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.datos{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.datos div{font-size:13.5px;color:var(--muted)}
+.datos b{display:block;font:600 20px var(--f-mono);color:var(--ink);letter-spacing:-.02em}
+
+/* Tarjeta de publicación (igual a la app) */
+.pub{display:grid;grid-template-columns:4px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left}
+.pub>.franja{background:var(--line)}
+.pub.critica>.franja{background:var(--crit)}
+.pub.normal>.franja{background:var(--norm)}
+.pub .cuerpo{padding:14px 16px 15px}
+.cab{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+.hora{font:500 13px var(--f-mono)}
+.quien{font-weight:600}
+.cargo{color:var(--muted);font-size:13px}
+.texto{font:17px/1.45 var(--f-quote);margin:8px 0 6px}
+.res{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:12.5px;padding:2px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.tag.pais{background:var(--soft);color:var(--muted)}
+.tag.critica{background:var(--crit-soft);color:var(--crit);font-weight:600}
+.tag.normal{background:var(--norm-soft);color:var(--norm);font-weight:600}
+.pron{font:500 12.5px var(--f-mono);padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
+.pron.up{color:var(--up)} .pron.down{color:var(--down)} .pron.flat{color:var(--flat)}
+.ficticio{font:500 10.5px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:5px;padding:1px 6px}
+
+/* Escena de la portada */
+.escena{position:relative;padding-top:46px}
+.escena .pub{box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+.notif{position:absolute;right:-8px;top:0;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13px;box-shadow:0 12px 30px -18px rgba(0,0,0,.4)}
+.notif .ico{width:28px;height:28px;border-radius:8px;background:var(--crit-soft);color:var(--crit);display:grid;place-items:center;font-weight:700}
+.notif small{display:block;color:var(--muted);font-size:12px}
+.debajo{margin:12px 0 0 22px;opacity:.75;transform:scale(.97);transform-origin:top left}
+
+/* Secciones */
+section{padding:64px 0;scroll-margin-top:68px}
+.titulo-sec{font-size:clamp(26px,3.2vw,34px);letter-spacing:-.02em;margin:0 0 10px;line-height:1.15}
+.intro-sec{color:var(--muted);margin:0 0 36px;max-width:40em;font-size:17px}
+.alterna{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Tres pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.paso{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.alterna .paso{background:var(--bg)}
+.num{font:600 13px var(--f-mono);color:var(--accent);display:flex;align-items:center;gap:10px}
+.num i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft)}
+.paso h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.paso p{margin:0;color:var(--muted);font-size:15px}
+.ejemplo{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font-size:13.5px}
+.ejemplo .rot{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+.ejemplo .tw{font:15px/1.4 var(--f-quote)}
+.ejemplo .tw b{font:600 13px var(--f-ui);display:block;margin-bottom:3px}
+.fila{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);align-items:center}
+.fila:last-child{border-bottom:0}
+.fila span:first-child{color:var(--muted)}
+.mini-aviso{display:flex;gap:9px;align-items:flex-start}
+.mini-aviso .ico{flex:none;width:24px;height:24px;border-radius:7px;background:var(--crit-soft);color:var(--crit);display:grid;place-items:center;font-weight:700;font-size:13px}
+
+/* Temas */
+.temas{display:flex;gap:8px;flex-wrap:wrap}
+.temas span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14.5px}
+.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.nivel{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel);display:grid;grid-template-columns:4px 1fr;gap:14px}
+.nivel .franja{border-radius:4px;background:var(--line)}
+.nivel.critica .franja{background:var(--crit)} .nivel.normal .franja{background:var(--norm)}
+.nivel h4{margin:0 0 4px;font-size:15.5px}
+.nivel p{margin:0;color:var(--muted);font-size:14px}
+
+/* Registro */
+.registro{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.form{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo span{font:500 11px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.campo input{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:16px;min-width:0}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.legal{font-size:12.5px;color:var(--muted);margin:0}
+.error{color:var(--crit);font-size:14px;margin:0;min-height:1em}
+.listo{text-align:center;padding:12px 4px}
+.listo .ok{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 12px;font-size:22px}
+.listo h3{margin:0 0 6px;font-size:21px}
+.listo p{margin:0 0 18px;color:var(--muted)}
+.lista-ok{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px}
+.lista-ok li{display:flex;gap:10px;color:var(--muted)}
+.lista-ok li::before{content:"✓";color:var(--accent);font-weight:700}
+
+.nota-version{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:500;font-size:14.5px}
+.noti-cel{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.noti-app{display:flex;align-items:center;gap:7px;font:500 10.5px var(--f-mono);letter-spacing:.06em;color:var(--muted)}
+.noti-app .punto{width:7px;height:7px;box-shadow:none}
+.noti-app span:last-child{margin-left:auto;letter-spacing:0}
+.wa{background:#e7ded4;border-radius:10px;padding:10px;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:10px 10px}
+.wa-burbuja{position:relative;background:#d9fdd3;color:#111b21;border-radius:9px 0 9px 9px;padding:8px 10px 18px;margin-left:16px;font-size:13px;line-height:1.4}
+.wa-burbuja .ficticio{color:#54656f;border-color:#a9b9b2}
+.wa-link{color:#027eb5;text-decoration:underline}
+.wa-hora{position:absolute;right:8px;bottom:4px;font-size:10.5px;color:#667781}
+@media (prefers-color-scheme: dark){.wa{background-color:#0b141a;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px)}
+  .wa-burbuja{background:#005c4b;color:#e9edef}.wa-burbuja .ficticio{color:#c7d4cf;border-color:#4b7d72}.wa-link{color:#53bdeb}.wa-hora{color:#a8c1bb}}
+.video-espacio{aspect-ratio:16/9;max-width:880px;border:1.5px dashed var(--line);border-radius:16px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);text-align:center;padding:16px}
+.video-espacio .play{width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:8px}
+.video-espacio b{color:var(--ink);font-size:17px}
+.casilla{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.casilla input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.pendiente{color:var(--crit);font-family:var(--f-mono);font-size:.92em}
+.contacto{border-top:1px solid var(--line);padding:30px 0}
+.contacto .envoltura{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.contacto b{display:block;font-size:17px}
+.contacto span{color:var(--muted)}
+.contacto .btn span{color:inherit}
+
+.asi-llega{margin-top:18px;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:18px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.asi-llega-txt p{color:var(--muted);margin:10px 0 12px;font-size:15px}
+.ejemplo-marca{font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--crit);border:1px dashed var(--crit);border-radius:5px;padding:2px 7px}
+.ejemplo.grande{margin-top:0}
+@media (max-width: 860px){.asi-llega{grid-template-columns:1fr}}
+
+/* Pie */
+footer{padding:34px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--ink)}
+
+@media (max-width: 860px){
+  .portada{padding:38px 0 40px}
+  .portada .envoltura{grid-template-columns:1fr;gap:44px}
+  .pasos,.niveles,.registro{grid-template-columns:1fr}
+  .top nav a.link{display:none}
+  .notif{right:6px}
+  section{padding:48px 0}
+  .debajo{display:none}
+}
+@media (max-width: 420px){
+  .etq-muestra{display:none}
+  .bajada{font-size:17px}
+  .ctas .btn{flex:1 1 100%}
+  .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .datos b{font-size:16px}
+  .datos div{font-size:12.5px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="aviso-muestra" role="note">
+  <div class="envoltura"><b>Muestra</b><span>Las personas, cargos y mensajes de esta página son inventados. No representan opiniones reales.</span></div>
+</div>
+
+<header class="top">
+  <div class="envoltura">
+    <a class="marca" href="#"><span class="punto"></span>Radar de Opinión</a>
+    <span class="etq-muestra">muestra gratuita</span>
+    <nav>
+      <a class="link" href="#como">Cómo funciona</a>
+      <a class="link" href="#temas">Temas</a>
+      <a class="btn" href="app.html">Probar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="portada">
+    <div class="envoltura">
+      <div>
+        <p class="sobre">Economía uruguaya · en X</p>
+        <h1>Enterate al instante de lo que dicen <em>los que mueven la opinión económica.</em></h1>
+        <p class="bajada">Radar de Opinión sigue las publicaciones de economistas, políticos y periodistas, las ordena por tema y te avisa cuando hablan de inflación, dólar, tasas o impuestos. Siempre con la cita exacta, la hora y el link original.</p>
+        <div class="ctas">
+          <a class="btn grande" href="app.html">Probar ahora</a>
+          <a class="btn sec grande" href="#como">Cómo funciona</a>
+        </div>
+        <div class="datos">
+          <div><b>14</b>temas económicos</div>
+          <div><b>hora exacta</b>al segundo</div>
+          <div><b>cita + link</b>en cada aviso</div>
+        </div>
+      </div>
+
+      <div class="escena" aria-label="Ejemplo de aviso con datos inventados">
+        <div class="notif" aria-hidden="true">
+          <span class="ico">!</span>
+          <div><b>Alerta crítica · Inflación</b><small>Valeria Aznárez · hace un momento</small></div>
+        </div>
+        <article class="pub critica">
+          <div class="franja"></div>
+          <div class="cuerpo">
+            <div class="cab"><span class="hora">09:00:00</span><span class="quien">Valeria Aznárez</span><span class="cargo">Economista jefa, Altamira Análisis</span><span class="ficticio">ficticia</span></div>
+            <p class="texto">El dato de inflación de hoy ya incorpora el piso del dólar. Si el tipo de cambio rebota en el primer trimestre, el traslado a precios puede sorprender al alza.</p>
+            <p class="res">Advierte que, si el dólar rebota a principios de año, la inflación puede subir más de lo esperado.</p>
+            <div class="tags">
+              <span class="tag critica">Crítica</span><span class="tag">Inflación</span><span class="tag">Dólar y tipo de cambio</span><span class="tag pais">Uruguay</span>
+              <span class="pron up">Inflación ↑ sube</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub normal debajo" aria-hidden="true">
+          <div class="franja"></div>
+          <div class="cuerpo">
+            <div class="cab"><span class="hora">08:05:00</span><span class="quien">Sofía Echart</span><span class="cargo">Docente de finanzas</span><span class="ficticio">ficticia</span></div>
+            <p class="texto">Las transferencias instantáneas entre bancos ya superan a las de cheque en volumen.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <section class="alterna" id="como">
+    <div class="envoltura">
+      <h2 class="titulo-sec">Cómo funciona, en tres pasos</h2>
+      <p class="nota-version">Así funciona la versión completa. En esta prueba lo vas a ver con mensajes de ejemplo.</p>
+      <p class="intro-sec">Vos elegís a quién seguir. La app hace el resto: lee, entiende y te avisa solo lo que importa.</p>
+      <div class="pasos">
+        <div class="paso">
+          <div class="num"><i>1</i>Escucha</div>
+          <h3>Sigue a los referentes</h3>
+          <p>Lee lo que publican en X los economistas, políticos y periodistas que elijas, apenas lo publican.</p>
+          <div class="ejemplo">
+            <span class="rot">Ejemplo · llega un post</span>
+            <div class="tw"><b>Joaquín Lesca · Diputado <span class="ficticio">ficticio</span></b>Gravar los depósitos de los uruguayos en el exterior es un impuesto nuevo, se lo llame como se lo llame.</div>
+          </div>
+        </div>
+        <div class="paso">
+          <div class="num"><i>2</i>Entiende</div>
+          <h3>Lo ordena por tema</h3>
+          <p>Detecta de qué habla, de qué país, qué postura toma y si anticipa que algo sube, baja o se mantiene.</p>
+          <div class="ejemplo">
+            <span class="rot">Ejemplo · cómo lo clasifica</span>
+            <div class="fila"><span>Tema</span><span class="tag">Nuevos impuestos</span></div>
+            <div class="fila"><span>País</span><span class="tag pais">Uruguay</span></div>
+            <div class="fila"><span>Postura</span><b>En contra</b></div>
+            <div class="fila"><span>Pronóstico</span><span class="pron flat">sin pronóstico</span></div>
+          </div>
+        </div>
+        <div class="paso">
+          <div class="num"><i>3</i>Avisa y guarda</div>
+          <h3>Te avisa y arma el historial</h3>
+          <p>Si es de Uruguay y es importante, suena al instante. Todo queda guardado para buscar e informar.</p>
+          <div class="ejemplo">
+            <span class="rot">Ejemplo · informe de recorrido</span>
+            <div class="mini-aviso" style="margin-bottom:8px"><span class="ico">↕</span><b>Valeria Aznárez cambió su pronóstico de inflación</b></div>
+            <div class="fila"><span>Febrero</span><span class="pron up">↑ sube</span></div>
+            <div class="fila"><span>Junio</span><span class="pron down">↓ baja</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="asi-llega">
+        <div class="asi-llega-txt">
+          <span class="num"><i>3</i>Así te llega el aviso</span>
+          <p>Al celular, por WhatsApp o en la pantalla de la app, con el nombre de quien habló, el tema y la cita.</p>
+          <span class="ejemplo-marca">Ejemplo con datos inventados</span>
+        </div>
+          <div class="ejemplo grande">
+            <span class="rot">Ejemplo · aviso en el celular</span>
+            <div class="noti-cel">
+              <div class="noti-app"><span class="punto"></span>RADAR DE OPINIÓN<span>ahora</span></div>
+              <b>Alerta crítica · Inflación</b>
+              <span>Valeria Aznárez <span class="ficticio">ficticia</span> habló de inflación: “El dato de inflación de hoy ya incorpora el piso del dólar…”</span>
+            </div>
+          </div>
+          <div class="ejemplo grande">
+            <span class="rot">Ejemplo · aviso por WhatsApp</span>
+            <div class="wa">
+              <div class="wa-burbuja">
+                <b>🔴 Alerta crítica</b><br>
+                <b>Valeria Aznárez</b> <span class="ficticio">ficticia</span> habló de inflación: “Si el tipo de cambio rebota en el primer trimestre, el traslado a precios puede sorprender al alza.”<br>
+                <span class="wa-link">Ver publicación original</span>
+                <span class="wa-hora">09:00</span>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="envoltura">
+      <h2 class="titulo-sec">Mirá cómo funciona</h2>
+      <p class="intro-sec">En un video corto, de punta a punta: desde que alguien publica hasta que te llega el aviso.</p>
+      <div class="video-espacio" role="img" aria-label="Espacio reservado para el video">
+        <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
+        <b>Video de 1 a 2 minutos</b>
+        <span>Próximamente</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="temas" class="alterna">
+    <div class="envoltura">
+      <h2 class="titulo-sec">Qué temas sigue</h2>
+      <p class="intro-sec">Los temas no dependen del país: si alguien habla de la inflación de otro país, queda registrado aparte y no te hace sonar la alarma.</p>
+      <div class="temas" id="listaTemas">
+        <span>Banco Central</span><span>Política monetaria</span><span>Inflación</span><span>Crecimiento económico y PIB</span>
+        <span>Regulación y supervisión financiera</span><span>Lavado de activos</span><span>Invertir en pesos o en dólares</span>
+        <span>Desdolarización</span><span>Créditos</span><span>Sistema de pagos</span><span>Dólar y tipo de cambio</span>
+        <span>IRPF</span><span>Nuevos impuestos</span><span>Déficit y gasto público</span>
+      </div>
+      <div class="niveles">
+        <div class="nivel critica"><span class="franja"></span><div><h4>Crítica</h4><p>Temas sensibles de Uruguay. Suena y aparece primero.</p></div></div>
+        <div class="nivel normal"><span class="franja"></span><div><h4>Alerta</h4><p>Temas de Uruguay a tener en cuenta. Avisa sin apuro.</p></div></div>
+        <div class="nivel"><span class="franja"></span><div><h4>Registro</h4><p>De otros países o menos urgentes. Se guarda sin avisar.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="probar">
+    <div class="envoltura registro">
+      <div>
+        <h2 class="titulo-sec">Probalo ahora, gratis</h2>
+        <p class="intro-sec" style="margin-bottom:0">Tocá <b>Probar</b> y vas a ver cómo llegan los avisos en vivo, con sonido, usando mensajes de ejemplo.</p>
+        <ul class="lista-ok">
+          <li>No hace falta instalar nada ni registrarse.</li>
+          <li>Los mensajes y las personas de la prueba son inventados.</li>
+        </ul>
+      </div>
+      <div class="form">
+        <div class="listo">
+          <div class="ok">▶</div>
+          <h3>Dura menos de un minuto</h3>
+          <p>En unos segundos empiezan a llegar los mensajes de ejemplo. Subí el volumen para escuchar los avisos.</p>
+          <a class="btn grande" href="app.html">Probar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="contacto" data-si-contacto>
+  <div class="envoltura">
+    <div><b>¿Preguntas o querés la versión completa?</b><span>Escribinos y te respondemos.</span></div>
+    <a class="btn sec" data-contacto-link href="#"><span data-contacto></span></a>
+  </div>
+</div>
+
+<footer>
+  <div class="envoltura">
+    <span>Un desarrollo de <b>LAB</b></span>
+    <span>Radar de Opinión · muestra con datos de ejemplo</span>
+  </div>
+</footer>
+
+<script>
+const CONTACTO = "";
+for (const el of document.querySelectorAll("[data-contacto]")) el.textContent = CONTACTO;
+for (const a of document.querySelectorAll("[data-contacto-link]")) a.href = "mailto:" + CONTACTO;
+if (!CONTACTO) for (const el of document.querySelectorAll("[data-si-contacto]")) el.remove();
+</script>
+</body>
+</html>
