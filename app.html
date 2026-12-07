@@ -236,13 +236,9 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
   <section class="antes" id="ingreso" hidden>
     <span class="rot">Ingresar</span>
     <h1>Entrá a la prueba</h1>
-    <p>En la versión completa te registrás con tu correo o tu número de celular y una contraseña. Probalo acá: escribí cualquiera de los dos y entrá.</p>
+    <p>Te registrás con tu número de celular y una contraseña: es el número donde te llegan los avisos. En la versión completa te llega un código para confirmar que el número es tuyo.</p>
     <form id="formIngreso" novalidate>
-      <div class="pestanas" role="tablist" aria-label="Cómo querés entrar">
-        <button type="button" role="tab" aria-selected="true" data-modo="correo">Correo</button>
-        <button type="button" role="tab" aria-selected="false" data-modo="celular">Celular</button>
-      </div>
-      <label class="campo"><span id="rotDato">Tu correo</span><input id="dato" type="email" inputmode="email" autocomplete="email" placeholder="nombre@empresa.com" maxlength="120"></label>
+      <label class="campo"><span>Tu celular</span><input id="dato" type="tel" inputmode="tel" autocomplete="tel" placeholder="099 123 456" maxlength="20"></label>
       <label class="campo"><span>Contraseña</span><input id="claveIngreso" type="password" autocomplete="off" placeholder="Al menos 8 caracteres" maxlength="200"></label>
       <p class="error" id="errorIngreso" role="alert"></p>
       <p class="nota-priv"><b>✓</b><span>Es solo para la prueba: no guardamos ni enviamos lo que escribas.</span></p>
@@ -409,22 +405,12 @@ document.addEventListener("click", (e) => {
 // ---------- 1. Ingreso simulado ----------
 // En la versión pública (GitHub Pages) se muestra un ingreso simulado: no guarda ni envía nada.
 const INGRESO_SIMULADO = true;
-let modo = "correo";
-const EJEMPLO = { correo: ["Tu correo", "email", "email", "nombre@empresa.com", "email"], celular: ["Tu celular", "tel", "tel", "099 123 456", "tel"] };
 if (INGRESO_SIMULADO) { $("#ingreso").hidden = false; $("#antes").hidden = true; }
-document.querySelector(".pestanas").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-modo]"); if (!b) return;
-  modo = b.dataset.modo;
-  for (const x of document.querySelectorAll("[data-modo]")) x.setAttribute("aria-selected", String(x === b));
-  const [rot, tipo, im, ph, ac] = EJEMPLO[modo], inp = $("#dato");
-  $("#rotDato").textContent = rot; inp.type = tipo; inp.inputMode = im; inp.placeholder = ph; inp.autocomplete = ac;
-  inp.value = ""; $("#errorIngreso").textContent = ""; inp.focus();
-});
 $("#formIngreso").addEventListener("submit", (e) => {
   e.preventDefault();
   const v = $("#dato").value.trim();
-  const ok = modo === "correo" ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : /^\+?[\d\s-]{8,18}$/.test(v) && v.replace(/\D/g, "").length >= 8;
-  if (!ok) { $("#errorIngreso").textContent = modo === "correo" ? "Revisá el correo: parece que no está completo." : "Revisá el número: tiene que tener al menos 8 dígitos."; return $("#dato").focus(); }
+  const ok = /^\+?[\d\s().-]{8,20}$/.test(v) && v.replace(/\D/g, "").length >= 8;
+  if (!ok) { $("#errorIngreso").textContent = "Revisá el número: escribilo con el 09 adelante, por ejemplo 099 123 456."; return $("#dato").focus(); }
   if ($("#claveIngreso").value.length < 8) { $("#errorIngreso").textContent = "La contraseña tiene que tener al menos 8 caracteres."; return $("#claveIngreso").focus(); }
   $("#dato").value = ""; $("#claveIngreso").value = ""; // no queda guardado en ningún lado
   $("#ingreso").hidden = true; $("#antes").hidden = false; $("#cuenta").hidden = false; scrollTo(0, 0);
