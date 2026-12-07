@@ -1,6 +1,6 @@
 {
   "nota": "Mensajes y personas INVENTADOS para la muestra. Clasificados una vez con Claude.",
-  "clasificado": "2026-12-04T18:07:54.285Z",
+  "clasificado": "2026-12-07T04:00:36.902Z",
   "temas": {
     "banco_central": "Banco Central",
     "politica_monetaria": "Política monetaria",
@@ -17,6 +17,43 @@
     "nuevos_impuestos": "Nuevos impuestos",
     "fiscal": "Déficit y gasto público"
   },
+  "personas": [
+    {
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "prioritario": true
+    },
+    {
+      "nombre": "Joaquín Lesca",
+      "cargo": "Diputado",
+      "etiqueta": "ficticio",
+      "usuario": "jlesca_ej",
+      "prioritario": false
+    },
+    {
+      "nombre": "Renata Quiñones",
+      "cargo": "Periodista económica",
+      "etiqueta": "ficticia",
+      "usuario": "renaquinones_ej",
+      "prioritario": false
+    },
+    {
+      "nombre": "Bruno Telechea",
+      "cargo": "Analista de mercados, Mirador Finanzas",
+      "etiqueta": "ficticio",
+      "usuario": "btelechea_ej",
+      "prioritario": false
+    },
+    {
+      "nombre": "Sofía Echart",
+      "cargo": "Docente de finanzas",
+      "etiqueta": "ficticia",
+      "usuario": "sofiaechart_ej",
+      "prioritario": false
+    }
+  ],
   "mensajes": [
     {
       "id": "m1",
@@ -267,6 +304,790 @@
       ],
       "resumen": "Sofía Echart celebra que se actualice la franja exenta del IRPF, dice que era un reclamo justo y que le devuelve algo de ingreso a la clase media.",
       "nivel": "normal"
+    }
+  ],
+  "historial": [
+    {
+      "id": "h1",
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "texto": "Con el dólar estable y la demanda firme, vemos la inflación cerrando el año arriba de lo que espera el mercado. Los servicios son los que más empujan.",
+      "temas": [
+        "inflacion"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "inflacion",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Aznárez dice que, con el dólar estable y la demanda firme, la inflación va a cerrar el año arriba de lo que espera el mercado, y que los servicios son los que más empujan.",
+      "nivel": "critica",
+      "diasAtras": 300,
+      "hora": "09:12:40"
+    },
+    {
+      "id": "h2",
+      "nombre": "Joaquín Lesca",
+      "cargo": "Diputado",
+      "etiqueta": "ficticio",
+      "usuario": "jlesca_ej",
+      "texto": "No vamos a acompañar ninguna suba del IRPF. La clase media ya paga demasiado.",
+      "temas": [
+        "irpf",
+        "nuevos_impuestos"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "en_contra",
+      "pronosticos": [
+        {
+          "tema": "irpf",
+          "direccion": "sin_pronostico"
+        },
+        {
+          "tema": "nuevos_impuestos",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Lesca dice que no van a acompañar ninguna suba del IRPF porque la clase media ya paga demasiado.",
+      "nivel": "critica",
+      "diasAtras": 280,
+      "hora": "18:03:11"
+    },
+    {
+      "id": "h3",
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "texto": "Las tarifas públicas de este mes presionan los precios. Mantenemos que la inflación va a subir en los próximos meses.",
+      "temas": [
+        "inflacion"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "inflacion",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Aznárez dice que las tarifas públicas de este mes presionan los precios y sostiene que la inflación va a subir en los próximos meses.",
+      "nivel": "critica",
+      "diasAtras": 270,
+      "hora": "10:47:05"
+    },
+    {
+      "id": "h4",
+      "nombre": "Sofía Echart",
+      "cargo": "Docente de finanzas",
+      "etiqueta": "ficticia",
+      "usuario": "sofiaechart_ej",
+      "texto": "Cada vez más comercios aceptan pagos instantáneos con el celular. El sistema de pagos cambió más en dos años que en veinte.",
+      "temas": [
+        "sistema_pagos"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "a_favor",
+      "pronosticos": [
+        {
+          "tema": "sistema_pagos",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Sofía Echart dice que cada vez más comercios aceptan pagos instantáneos con el celular y que el sistema de pagos cambió más en dos años que en veinte.",
+      "nivel": "normal",
+      "diasAtras": 260,
+      "hora": "13:20:58"
+    },
+    {
+      "id": "h5",
+      "nombre": "Bruno Telechea",
+      "cargo": "Analista de mercados, Mirador Finanzas",
+      "etiqueta": "ficticio",
+      "usuario": "btelechea_ej",
+      "texto": "El dólar sigue bajando contra el peso. Mientras la tasa en pesos esté alta, no vemos un cambio de tendencia.",
+      "temas": [
+        "dolar",
+        "politica_monetaria"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "dolar",
+          "direccion": "baja"
+        },
+        {
+          "tema": "politica_monetaria",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Telechea afirma que el dólar sigue bajando contra el peso y que, mientras la tasa en pesos siga alta, no espera que cambie la tendencia.",
+      "nivel": "critica",
+      "diasAtras": 250,
+      "hora": "11:05:33"
+    },
+    {
+      "id": "h6",
+      "nombre": "Renata Quiñones",
+      "cargo": "Periodista económica",
+      "etiqueta": "ficticia",
+      "usuario": "renaquinones_ej",
+      "texto": "El Banco Central mantuvo la tasa de política monetaria y anticipó que podría empezar a bajarla si la inflación sigue cediendo.",
+      "temas": [
+        "banco_central",
+        "politica_monetaria",
+        "inflacion"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "banco_central",
+          "direccion": "sin_pronostico"
+        },
+        {
+          "tema": "politica_monetaria",
+          "direccion": "se_mantiene"
+        },
+        {
+          "tema": "inflacion",
+          "direccion": "baja"
+        }
+      ],
+      "resumen": "Renata Quiñones informa que el Banco Central mantuvo la tasa de política monetaria y anticipó que podría empezar a bajarla si la inflación sigue cediendo.",
+      "nivel": "critica",
+      "diasAtras": 230,
+      "hora": "16:41:27"
+    },
+    {
+      "id": "h7",
+      "nombre": "Joaquín Lesca",
+      "cargo": "Diputado",
+      "etiqueta": "ficticio",
+      "usuario": "jlesca_ej",
+      "texto": "El déficit fiscal no se arregla con nuevos impuestos: se arregla controlando el gasto.",
+      "temas": [
+        "fiscal",
+        "nuevos_impuestos"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "en_contra",
+      "pronosticos": [
+        {
+          "tema": "fiscal",
+          "direccion": "sin_pronostico"
+        },
+        {
+          "tema": "nuevos_impuestos",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Lesca sostiene que el déficit fiscal no se arregla con nuevos impuestos, sino controlando el gasto.",
+      "nivel": "critica",
+      "diasAtras": 200,
+      "hora": "20:15:02"
+    },
+    {
+      "id": "h8",
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "texto": "Cambiamos nuestra proyección: con el petróleo más barato y salarios más moderados, esperamos que la inflación baje en el segundo semestre.",
+      "temas": [
+        "inflacion"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "inflacion",
+          "direccion": "baja"
+        }
+      ],
+      "resumen": "Aznárez cuenta que Altamira Análisis cambió su proyección y ahora espera que la inflación baje en el segundo semestre, porque el petróleo está más barato y los salarios suben más moderadamente.",
+      "nivel": "critica",
+      "diasAtras": 190,
+      "hora": "08:58:44"
+    },
+    {
+      "id": "h9",
+      "nombre": "Sofía Echart",
+      "cargo": "Docente de finanzas",
+      "etiqueta": "ficticia",
+      "usuario": "sofiaechart_ej",
+      "texto": "Los créditos al consumo en pesos crecen, pero las tasas siguen altas. Comparen bien antes de firmar.",
+      "temas": [
+        "creditos"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "creditos",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Sofía Echart afirma que los créditos al consumo en pesos crecen pero las tasas siguen altas, y recomienda comparar bien antes de firmar.",
+      "nivel": "normal",
+      "diasAtras": 180,
+      "hora": "12:30:19"
+    },
+    {
+      "id": "h10",
+      "nombre": "Bruno Telechea",
+      "cargo": "Analista de mercados, Mirador Finanzas",
+      "etiqueta": "ficticio",
+      "usuario": "btelechea_ej",
+      "texto": "Ahorrar en pesos sigue rindiendo más que en dólares, pero la diferencia se achica. Hay que estar atentos.",
+      "temas": [
+        "pesos_vs_dolares"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "pesos_vs_dolares",
+          "direccion": "baja"
+        }
+      ],
+      "resumen": "Telechea dice que ahorrar en pesos sigue rindiendo más que en dólares, pero que la diferencia se viene achicando y hay que estar atentos.",
+      "nivel": "normal",
+      "diasAtras": 160,
+      "hora": "09:44:50"
+    },
+    {
+      "id": "h11",
+      "nombre": "Renata Quiñones",
+      "cargo": "Periodista económica",
+      "etiqueta": "ficticia",
+      "usuario": "renaquinones_ej",
+      "texto": "Primera baja de la tasa de política monetaria en el año: medio punto. El comunicado deja la puerta abierta a más recortes.",
+      "temas": [
+        "politica_monetaria",
+        "banco_central"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "politica_monetaria",
+          "direccion": "baja"
+        },
+        {
+          "tema": "banco_central",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Renata Quiñones informa que se bajó medio punto la tasa de política monetaria, la primera baja del año, y que el comunicado deja la puerta abierta a más recortes.",
+      "nivel": "critica",
+      "diasAtras": 140,
+      "hora": "17:02:36"
+    },
+    {
+      "id": "h12",
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "texto": "El dato del mes confirma la desaceleración. La inflación sigue bajando y podría entrar en el rango meta antes de fin de año.",
+      "temas": [
+        "inflacion"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "inflacion",
+          "direccion": "baja"
+        }
+      ],
+      "resumen": "Aznárez dice que el dato del mes confirma que la inflación se desacelera, que sigue bajando y que podría entrar en el rango meta antes de fin de año.",
+      "nivel": "critica",
+      "diasAtras": 120,
+      "hora": "10:11:08"
+    },
+    {
+      "id": "h13",
+      "nombre": "Sofía Echart",
+      "cargo": "Docente de finanzas",
+      "etiqueta": "ficticia",
+      "usuario": "sofiaechart_ej",
+      "texto": "Desdolarizar no es obligar a nadie: es lograr que ahorrar en pesos tenga sentido. Para eso hace falta una inflación baja y estable.",
+      "temas": [
+        "desdolarizacion",
+        "inflacion",
+        "pesos_vs_dolares"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "a_favor",
+      "pronosticos": [
+        {
+          "tema": "desdolarizacion",
+          "direccion": "sin_pronostico"
+        },
+        {
+          "tema": "inflacion",
+          "direccion": "sin_pronostico"
+        },
+        {
+          "tema": "pesos_vs_dolares",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Sofía Echart dice que desdolarizar no es obligar a nadie sino lograr que ahorrar en pesos tenga sentido, y que para eso hace falta una inflación baja y estable.",
+      "nivel": "critica",
+      "diasAtras": 110,
+      "hora": "19:26:14"
+    },
+    {
+      "id": "h14",
+      "nombre": "Joaquín Lesca",
+      "cargo": "Diputado",
+      "etiqueta": "ficticio",
+      "usuario": "jlesca_ej",
+      "texto": "Presentamos un proyecto para actualizar las franjas del IRPF por inflación. Es de justicia con los trabajadores.",
+      "temas": [
+        "irpf"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "a_favor",
+      "pronosticos": [
+        {
+          "tema": "irpf",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Lesca cuenta que presentaron un proyecto para actualizar las franjas del IRPF por inflación y dice que es de justicia con los trabajadores.",
+      "nivel": "normal",
+      "diasAtras": 100,
+      "hora": "11:38:47"
+    },
+    {
+      "id": "h15",
+      "nombre": "Renata Quiñones",
+      "cargo": "Periodista económica",
+      "etiqueta": "ficticia",
+      "usuario": "renaquinones_ej",
+      "texto": "En Brasil el banco central volvió a subir la tasa por la inflación. Puede pegarles a los exportadores uruguayos.",
+      "temas": [
+        "politica_monetaria"
+      ],
+      "paises": [
+        "Brasil",
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "politica_monetaria",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "La autora cuenta que el banco central de Brasil volvió a subir la tasa por la inflación y advierte que eso puede pegarles a los exportadores uruguayos.",
+      "nivel": "critica",
+      "diasAtras": 85,
+      "hora": "15:09:22"
+    },
+    {
+      "id": "h16",
+      "nombre": "Bruno Telechea",
+      "cargo": "Analista de mercados, Mirador Finanzas",
+      "etiqueta": "ficticio",
+      "usuario": "btelechea_ej",
+      "texto": "Vemos el dólar estable el resto del año: el mercado ya descontó la baja de tasas.",
+      "temas": [
+        "dolar",
+        "politica_monetaria"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "dolar",
+          "direccion": "se_mantiene"
+        },
+        {
+          "tema": "politica_monetaria",
+          "direccion": "baja"
+        }
+      ],
+      "resumen": "Bruno Telechea dice que ve el dólar estable hasta fin de año porque el mercado ya tiene descontada la baja de tasas.",
+      "nivel": "critica",
+      "diasAtras": 75,
+      "hora": "09:21:03"
+    },
+    {
+      "id": "h17",
+      "nombre": "Renata Quiñones",
+      "cargo": "Periodista económica",
+      "etiqueta": "ficticia",
+      "usuario": "renaquinones_ej",
+      "texto": "El Banco Central publicó nuevas normas de supervisión para las empresas que dan créditos por aplicaciones. Rigen en 90 días.",
+      "temas": [
+        "regulacion_financiera",
+        "banco_central",
+        "creditos"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "regulacion_financiera",
+          "direccion": "sin_pronostico"
+        },
+        {
+          "tema": "banco_central",
+          "direccion": "sin_pronostico"
+        },
+        {
+          "tema": "creditos",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "La periodista informa que el Banco Central publicó nuevas normas de supervisión para las empresas que dan créditos por aplicaciones y que empiezan a regir en 90 días.",
+      "nivel": "critica",
+      "diasAtras": 60,
+      "hora": "14:55:31"
+    },
+    {
+      "id": "h18",
+      "nombre": "Sofía Echart",
+      "cargo": "Docente de finanzas",
+      "etiqueta": "ficticia",
+      "usuario": "sofiaechart_ej",
+      "texto": "La economía creció menos de lo esperado en el trimestre. El consumo aguanta; la inversión, no.",
+      "temas": [
+        "crecimiento"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "crecimiento",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Sofía Echart afirma que la economía creció menos de lo esperado en el trimestre, porque el consumo se sostiene pero la inversión no.",
+      "nivel": "normal",
+      "diasAtras": 50,
+      "hora": "10:02:16"
+    },
+    {
+      "id": "h19",
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "texto": "Con la inflación ya dentro del rango meta, creemos que se va a mantener estable en los próximos meses. El riesgo ahora es el dólar.",
+      "temas": [
+        "inflacion",
+        "dolar"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "inflacion",
+          "direccion": "se_mantiene"
+        },
+        {
+          "tema": "dolar",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Aznárez dice que, con la inflación ya dentro del rango meta, espera que se mantenga estable en los próximos meses, y avisa que ahora el riesgo es el dólar.",
+      "nivel": "critica",
+      "diasAtras": 40,
+      "hora": "08:47:59"
+    },
+    {
+      "id": "h20",
+      "nombre": "Joaquín Lesca",
+      "cargo": "Diputado",
+      "etiqueta": "ficticio",
+      "usuario": "jlesca_ej",
+      "texto": "El gobierno insiste con gravar las rentas en el exterior. Es un impuesto nuevo y lo vamos a votar en contra.",
+      "temas": [
+        "nuevos_impuestos"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "en_contra",
+      "pronosticos": [
+        {
+          "tema": "nuevos_impuestos",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Lesca dice que el gobierno insiste en gravar las rentas en el exterior, que eso es un impuesto nuevo y que su bancada lo va a votar en contra.",
+      "nivel": "critica",
+      "diasAtras": 30,
+      "hora": "21:10:45"
+    },
+    {
+      "id": "h21",
+      "nombre": "Renata Quiñones",
+      "cargo": "Periodista económica",
+      "etiqueta": "ficticia",
+      "usuario": "renaquinones_ej",
+      "texto": "Arranca la discusión del presupuesto: el déficit fiscal sigue arriba del objetivo y el Parlamento pide explicaciones.",
+      "temas": [
+        "fiscal"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "fiscal",
+          "direccion": "se_mantiene"
+        }
+      ],
+      "resumen": "Renata Quiñones dice que arranca la discusión del presupuesto, que el déficit fiscal sigue por arriba del objetivo y que el Parlamento pide explicaciones.",
+      "nivel": "silenciosa",
+      "diasAtras": 21,
+      "hora": "13:34:12"
+    },
+    {
+      "id": "h22",
+      "nombre": "Bruno Telechea",
+      "cargo": "Analista de mercados, Mirador Finanzas",
+      "etiqueta": "ficticio",
+      "usuario": "btelechea_ej",
+      "texto": "Primer repunte del dólar en meses. Si se confirma, cambia la cuenta de quienes ahorran en pesos.",
+      "temas": [
+        "dolar",
+        "pesos_vs_dolares"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "dolar",
+          "direccion": "sube"
+        },
+        {
+          "tema": "pesos_vs_dolares",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Telechea dice que el dólar repuntó por primera vez en meses y avisa que, si el repunte se confirma, cambia la cuenta para los que ahorran en pesos.",
+      "nivel": "critica",
+      "diasAtras": 14,
+      "hora": "11:16:40"
+    },
+    {
+      "id": "h23",
+      "nombre": "Sofía Echart",
+      "cargo": "Docente de finanzas",
+      "etiqueta": "ficticia",
+      "usuario": "sofiaechart_ej",
+      "texto": "Con la baja de tasas, los créditos hipotecarios en unidades indexadas empiezan a ser más accesibles.",
+      "temas": [
+        "creditos",
+        "politica_monetaria"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "a_favor",
+      "pronosticos": [
+        {
+          "tema": "creditos",
+          "direccion": "sube"
+        },
+        {
+          "tema": "politica_monetaria",
+          "direccion": "baja"
+        }
+      ],
+      "resumen": "Sofía Echart dice que, con la baja de tasas, los créditos hipotecarios en unidades indexadas empiezan a ser más accesibles.",
+      "nivel": "critica",
+      "diasAtras": 12,
+      "hora": "18:48:27"
+    },
+    {
+      "id": "h24",
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "texto": "Si el Banco Central baja la tasa demasiado rápido, el dólar puede subir y complicar el cierre del año.",
+      "temas": [
+        "politica_monetaria",
+        "dolar"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "politica_monetaria",
+          "direccion": "sin_pronostico"
+        },
+        {
+          "tema": "dolar",
+          "direccion": "sin_pronostico"
+        }
+      ],
+      "resumen": "Aznárez advierte que, si el Banco Central baja la tasa demasiado rápido, el dólar puede subir y complicar el cierre del año.",
+      "nivel": "critica",
+      "diasAtras": 9,
+      "hora": "09:05:51"
+    },
+    {
+      "id": "h25",
+      "nombre": "Joaquín Lesca",
+      "cargo": "Diputado",
+      "etiqueta": "ficticio",
+      "usuario": "jlesca_ej",
+      "texto": "El gasto público creció más que la economía este año. Así el déficit no va a bajar.",
+      "temas": [
+        "fiscal"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "alerta",
+      "pronosticos": [
+        {
+          "tema": "fiscal",
+          "direccion": "se_mantiene"
+        }
+      ],
+      "resumen": "Lesca dice que este año el gasto público creció más que la economía y que, así, el déficit no va a bajar.",
+      "nivel": "silenciosa",
+      "diasAtras": 6,
+      "hora": "16:22:09"
+    },
+    {
+      "id": "h26",
+      "nombre": "Bruno Telechea",
+      "cargo": "Analista de mercados, Mirador Finanzas",
+      "etiqueta": "ficticio",
+      "usuario": "btelechea_ej",
+      "texto": "En Argentina el dólar volvió a subir fuerte esta semana. Para Uruguay, por ahora, el impacto es acotado.",
+      "temas": [
+        "dolar"
+      ],
+      "paises": [
+        "Argentina",
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "dolar",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Telechea dice que esta semana el dólar volvió a subir fuerte en Argentina y que, por ahora, el impacto en Uruguay es acotado.",
+      "nivel": "critica",
+      "diasAtras": 4,
+      "hora": "10:59:37"
+    },
+    {
+      "id": "h27",
+      "nombre": "Renata Quiñones",
+      "cargo": "Periodista económica",
+      "etiqueta": "ficticia",
+      "usuario": "renaquinones_ej",
+      "texto": "Fuentes del sector bancario anticipan más controles contra el lavado de activos en las operaciones con efectivo.",
+      "temas": [
+        "lavado_activos",
+        "regulacion_financiera"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "lavado_activos",
+          "direccion": "sube"
+        },
+        {
+          "tema": "regulacion_financiera",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Según fuentes del sector bancario que cita la autora, se vienen más controles contra el lavado de activos en las operaciones con efectivo.",
+      "nivel": "critica",
+      "diasAtras": 2,
+      "hora": "12:07:25"
+    },
+    {
+      "id": "h28",
+      "nombre": "Valeria Aznárez",
+      "cargo": "Economista jefa, Altamira Análisis",
+      "etiqueta": "ficticia",
+      "usuario": "valeaznarez_ej",
+      "texto": "Esperamos que el PIB crezca cerca de 2% este año. Nada espectacular, pero estable.",
+      "temas": [
+        "crecimiento"
+      ],
+      "paises": [
+        "Uruguay"
+      ],
+      "postura": "neutral",
+      "pronosticos": [
+        {
+          "tema": "crecimiento",
+          "direccion": "sube"
+        }
+      ],
+      "resumen": "Valeria Aznárez dice que esperan que el PIB crezca cerca de 2% este año, algo que no es espectacular pero sí estable.",
+      "nivel": "critica",
+      "diasAtras": 1,
+      "hora": "19:41:18"
     }
   ]
 }
