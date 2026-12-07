@@ -151,6 +151,9 @@ input[type=text],input[type=search],input[type=date],input[type=email],input[typ
 .pub>.franja{background:var(--line)}
 .pub.critica>.franja{background:var(--crit)} .pub.normal>.franja{background:var(--norm)}
 .pub.silenciado{opacity:.62}
+.avisos-cel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.avisos-cel p{margin:0;color:var(--muted);font-size:13px}
+.avisos-cel .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pub .cuerpo{padding:12px 16px 13px;min-width:0}
 .cab{display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
 .hora{font:500 13px var(--f-mono)}
@@ -231,13 +234,14 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
   <section class="antes" id="ingreso" hidden>
     <span class="rot">Ingresar</span>
     <h1>Entrá a la prueba</h1>
-    <p>En la versión completa te registrás con tu correo o tu número de celular. Probalo acá: escribí cualquiera de los dos y entrá.</p>
+    <p>En la versión completa te registrás con tu correo o tu número de celular y una contraseña. Probalo acá: escribí cualquiera de los dos y entrá.</p>
     <form id="formIngreso" novalidate>
       <div class="pestanas" role="tablist" aria-label="Cómo querés entrar">
         <button type="button" role="tab" aria-selected="true" data-modo="correo">Correo</button>
         <button type="button" role="tab" aria-selected="false" data-modo="celular">Celular</button>
       </div>
       <label class="campo"><span id="rotDato">Tu correo</span><input id="dato" type="email" inputmode="email" autocomplete="email" placeholder="nombre@empresa.com" maxlength="120"></label>
+      <label class="campo"><span>Contraseña</span><input id="claveIngreso" type="password" autocomplete="off" placeholder="Al menos 8 caracteres" maxlength="200"></label>
       <p class="error" id="errorIngreso" role="alert"></p>
       <p class="nota-priv"><b>✓</b><span>Es solo para la prueba: no guardamos ni enviamos lo que escribas.</span></p>
       <button class="btn" type="submit">Ingresar</button>
@@ -276,6 +280,14 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
         <button class="btn sec chico" id="pausa" type="button">Pausar</button>
         <button class="btn sec chico" id="reiniciar" type="button">Volver a empezar</button>
       </div>
+    </div>
+    <div class="avisos-cel">
+      <div class="fila">
+        <button class="btn sec chico" id="permiso" type="button">Activar avisos en este dispositivo</button>
+        <button class="btn sec chico" id="probarAviso" type="button" hidden>Mandarme un aviso de prueba</button>
+      </div>
+      <p id="avisosEstado">Te avisa con sonido y con una notificación en el celular o la compu. En la versión completa te llega aunque tengas la app cerrada.</p>
+      <p id="avisosIphone" hidden>En iPhone: primero tocá <b>Compartir</b> → <b>Agregar a inicio</b>, abrí Radar desde ese ícono y después activá los avisos.</p>
     </div>
     <div class="leyenda" aria-label="Qué significa cada color">
       <span class="c"><i></i>Crítica: suena y aparece primero</span>
@@ -411,7 +423,8 @@ $("#formIngreso").addEventListener("submit", (e) => {
   const v = $("#dato").value.trim();
   const ok = modo === "correo" ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : /^\+?[\d\s-]{8,18}$/.test(v) && v.replace(/\D/g, "").length >= 8;
   if (!ok) { $("#errorIngreso").textContent = modo === "correo" ? "Revisá el correo: parece que no está completo." : "Revisá el número: tiene que tener al menos 8 dígitos."; return $("#dato").focus(); }
-  $("#dato").value = ""; // no queda guardado en ningún lado
+  if ($("#claveIngreso").value.length < 8) { $("#errorIngreso").textContent = "La contraseña tiene que tener al menos 8 caracteres."; return $("#claveIngreso").focus(); }
+  $("#dato").value = ""; $("#claveIngreso").value = ""; // no queda guardado en ningún lado
   $("#ingreso").hidden = true; $("#antes").hidden = false; $("#cuenta").hidden = false; scrollTo(0, 0);
 });
 
@@ -544,9 +557,46 @@ function avisar(m) {
   if (document.hidden) document.title = `(${++sinLeer}) ${titulo}`;
   try {
     if ("Notification" in window && Notification.permission === "granted" && document.hidden)
-      new Notification(`${NIVEL[m.nivel]} · ${tema} (muestra)`, { body: `${m.nombre} (${m.etiqueta}): ${m.texto.slice(0, 110)}…`, tag: m.id });
+      notificar(`${NIVEL[m.nivel]} · ${tema} (muestra)`, { body: `${m.nombre} (${m.etiqueta}): ${m.texto.slice(0, 110)}…`, tag: m.id });
   } catch {}
 }
+// ---------- Avisos al celular (en la muestra: notificaciones del navegador mientras la página está abierta) ----------
+const SW_MUESTRA = "sw.js";
+const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+let registroSW = null;
+try { if ("serviceWorker" in navigator) navigator.serviceWorker.register(SW_MUESTRA).then((r) => (registroSW = r)).catch(() => {}); } catch {}
+// En Android, Chrome solo muestra notificaciones a través del service worker.
+async function notificar(titulo, opciones) {
+  try { if (registroSW) return await registroSW.showNotification(titulo, opciones); } catch {}
+  try { new Notification(titulo, opciones); } catch {}
+}
+const instalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function estadoAvisos() {
+  const hay = "Notification" in window;
+  $("#avisosIphone").hidden = !(esIphone && !instalada);
+  if (!hay) {
+    $("#permiso").hidden = true; $("#avisosIphone").hidden = true;
+    $("#avisosEstado").textContent = esIphone
+      ? "En iPhone, la versión completa se agrega a la pantalla de inicio y te avisa como cualquier app. En esta muestra te avisa con sonido."
+      : "Este navegador no permite notificaciones: te avisa con sonido mientras tengas la página abierta.";
+    return;
+  }
+  const p = Notification.permission;
+  $("#permiso").hidden = p === "granted";
+  $("#probarAviso").hidden = p !== "granted";
+  if (p === "granted") $("#avisosEstado").innerHTML = "<b>Avisos activados en este dispositivo.</b> Solo te llegan los de los referentes que leés.";
+  else if (p === "denied") $("#avisosEstado").textContent = "Los avisos están bloqueados en este navegador. Se pueden habilitar desde la configuración del sitio.";
+}
+$("#permiso").addEventListener("click", async () => {
+  try { await Notification.requestPermission(); } catch {}
+  estadoAvisos();
+  if (Notification.permission === "granted") aviso("Listo: los avisos importantes te van a llegar a este dispositivo.");
+});
+$("#probarAviso").addEventListener("click", () => {
+  notificar("Alerta · Inflación (muestra)", { body: "Así te llega un aviso: quién habló, de qué tema y la cita.", tag: "prueba" });
+  aviso("Te mandamos un aviso de prueba.");
+});
+estadoAvisos();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { sinLeer = 0; document.title = titulo; } });
 
 function pintarVivo(nuevaId) {
@@ -585,7 +635,6 @@ function arrancar() {
 }
 $("#empezar").addEventListener("click", async () => {
   try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
-  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch {}
   await cargar;
   $("#antes").hidden = true; $("#tabs").hidden = false; $("#cuenta").hidden = false;
   $("#lugarPanelLideres").append($("#panelRef"));
