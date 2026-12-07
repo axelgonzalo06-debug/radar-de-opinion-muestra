@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radar de Opinión · Muestra</title>
-<meta name="description" content="Radar de Opinión sigue lo que dicen los referentes de la economía uruguaya en X, lo ordena por tema y te avisa al instante. Muestra gratuita con datos de ejemplo.">
+<meta name="description" content="Radar de Opinión sigue lo que dicen los referentes de la economía uruguaya en X, LinkedIn y otras redes sociales, lo ordena por tema y te avisa al instante. Muestra gratuita con datos de ejemplo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
@@ -110,6 +110,7 @@ section{padding:64px 0;scroll-margin-top:68px}
 .ejemplo{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font-size:13.5px}
 .ejemplo .rot{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
 .ejemplo .tw{font:15px/1.4 var(--f-quote)}
+.cab .red{font:600 11px var(--f-mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
 .ejemplo .tw b{font:600 13px var(--f-ui);display:block;margin-bottom:3px}
 .fila{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);align-items:center}
 .fila:last-child{border-bottom:0}
@@ -240,7 +241,7 @@ footer b{color:var(--ink)}
 <body>
 
 <div class="aviso-muestra" role="note">
-  <div class="envoltura"><b>Muestra</b><span>Las personas, cargos y mensajes de esta página son inventados. No representan opiniones reales.</span></div>
+  <div class="envoltura"><b>Muestra</b><span>Las personas, cargos y mensajes de esta página son ficticios, de ejemplo. No representan opiniones reales. La versión completa usa una base real de referentes.</span></div>
 </div>
 
 <header class="top">
@@ -260,9 +261,9 @@ footer b{color:var(--ink)}
   <div class="portada">
     <div class="envoltura">
       <div>
-        <p class="sobre">Economía uruguaya · en X</p>
+        <p class="sobre">Economía uruguaya · X, LinkedIn y otras redes</p>
         <h1>Enterate al instante de lo que dicen <em>los que mueven la opinión económica.</em></h1>
-        <p class="bajada">Radar de Opinión sigue las publicaciones de economistas, políticos y periodistas, las ordena por tema y te avisa cuando hablan de inflación, dólar, tasas o impuestos. Siempre con la cita exacta, la hora y el link original.</p>
+        <p class="bajada">Radar de Opinión sigue lo que publican en redes sociales economistas, políticos y periodistas, lo ordena por tema y te avisa cuando hablan de inflación, dólar, tasas o impuestos. Siempre con la cita exacta, la hora y el link original.</p>
         <div class="ctas">
           <a class="btn grande" href="app.html">Probar ahora</a>
           <a class="btn sec grande" href="#como">Cómo funciona</a>
@@ -282,7 +283,7 @@ footer b{color:var(--ink)}
         <article class="pub critica">
           <div class="franja"></div>
           <div class="cuerpo">
-            <div class="cab"><span class="hora">09:00:00</span><span class="quien">Valeria Aznárez</span><span class="cargo">Economista jefa, Altamira Análisis</span><span class="ficticio">ficticia</span></div>
+            <div class="cab"><span class="hora">09:00:00</span><span class="quien">Valeria Aznárez</span><span class="cargo">Economista jefa, Altamira Análisis</span><span class="ficticio">ficticia</span><span class="red">en X</span></div>
             <p class="texto">El dato de inflación de hoy ya incorpora el piso del dólar. Si el tipo de cambio rebota en el primer trimestre, el traslado a precios puede sorprender al alza.</p>
             <p class="res">Advierte que, si el dólar rebota a principios de año, la inflación puede subir más de lo esperado.</p>
             <div class="tags">
@@ -294,7 +295,7 @@ footer b{color:var(--ink)}
         <article class="pub normal debajo" aria-hidden="true">
           <div class="franja"></div>
           <div class="cuerpo">
-            <div class="cab"><span class="hora">08:05:00</span><span class="quien">Sofía Echart</span><span class="cargo">Docente de finanzas</span><span class="ficticio">ficticia</span></div>
+            <div class="cab"><span class="hora">08:05:00</span><span class="quien">Sofía Echart</span><span class="cargo">Docente de finanzas</span><span class="ficticio">ficticia</span><span class="red">en LinkedIn</span></div>
             <p class="texto">Las transferencias instantáneas entre bancos ya superan a las de cheque en volumen.</p>
           </div>
         </article>
@@ -311,10 +312,12 @@ footer b{color:var(--ink)}
         <div class="paso">
           <div class="num"><i>1</i>Lee</div>
           <h3>Sigue a los referentes</h3>
-          <p>Lee lo que publican en X los economistas, políticos y periodistas que elijas, apenas lo publican.</p>
+          <p>Lee lo que publican en X, LinkedIn y otras redes sociales los economistas, políticos y periodistas que elijas, apenas lo publican.</p>
           <div class="ejemplo">
-            <span class="rot">Ejemplo · llega un post</span>
+            <span class="rot">Ejemplo · llega un post de X</span>
             <div class="tw"><b>Joaquín Lesca · Diputado <span class="ficticio">ficticio</span></b>Gravar los depósitos de los uruguayos en el exterior es un impuesto nuevo, se lo llame como se lo llame.</div>
+            <span class="rot" style="margin-top:10px">Ejemplo · llega una publicación de LinkedIn</span>
+            <div class="tw"><b>Bruno Telechea · Analista de mercados <span class="ficticio">ficticio</span></b>Con la tasa real en pesos todavía alta, ahorrar en pesos le ganó al dólar en lo que va del año.</div>
           </div>
         </div>
         <div class="paso">
@@ -375,13 +378,14 @@ footer b{color:var(--ink)}
       <div>
         <p class="sobre">Vos decidís</p>
         <h2 class="titulo-sec">Leé solo a quien te interesa</h2>
-        <p class="intro-sec" style="margin-bottom:0">Radar de Opinión trae una base de más de 130 referentes de la economía uruguaya: economistas, políticos, periodistas y autoridades. De entrada los leés a todos. Si hay alguien que no te interesa, lo apagás y deja de avisarte.</p>
+        <p class="intro-sec" style="margin-bottom:0">Radar de Opinión trae una base de más de 130 referentes de la economía uruguaya: economistas, políticos, periodistas y autoridades. Y sumamos los que necesites. De entrada los leés a todos. Si hay alguien que no te interesa, lo apagás y deja de avisarte.</p>
         <ul class="lista-ok">
           <li>Arrancás leyendo a todos: no hace falta configurar nada.</li>
           <li>Apagás a quien no te interesa, con un toque.</li>
           <li>Buscás por nombre o filtrás por tipo: economistas, políticos, periodistas, autoridades.</li>
           <li>Lo que publique igual queda guardado, por si después lo querés buscar.</li>
           <li>Lo cambiás cuando quieras.</li>
+          <li>¿Te falta alguien? Lo sumamos a la base.</li>
         </ul>
       </div>
       <div class="panel-ref" aria-label="Ejemplo del panel de referentes, con datos inventados">

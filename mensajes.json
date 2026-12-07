@@ -160,7 +160,8 @@
         }
       ],
       "resumen": "Telechea afirma que, con la tasa real en pesos todavía alta, en lo que va del año ahorrar en pesos rindió más que el dólar, y sostiene que la desdolarización no se impone por decreto sino que se logra con rendimiento y credibilidad.",
-      "nivel": "critica"
+      "nivel": "critica",
+      "red": "linkedin"
     },
     {
       "id": "m5",
@@ -211,7 +212,8 @@
         }
       ],
       "resumen": "Sofía Echart afirma que las transferencias instantáneas entre bancos ya superan a los cheques en volumen, pero que todavía falta resolver las comisiones que pagan los comercios chicos.",
-      "nivel": "normal"
+      "nivel": "normal",
+      "red": "linkedin"
     },
     {
       "id": "m7",
@@ -280,7 +282,8 @@
         }
       ],
       "resumen": "Telechea dice que el PIB del trimestre va a mostrar una economía que crece poco y estima que el crecimiento se va a mantener cerca del 1% el resto del año.",
-      "nivel": "normal"
+      "nivel": "normal",
+      "red": "linkedin"
     },
     {
       "id": "m10",
@@ -440,7 +443,8 @@
       "resumen": "Telechea afirma que el dólar sigue bajando contra el peso y que, mientras la tasa en pesos siga alta, no espera que cambie la tendencia.",
       "nivel": "critica",
       "diasAtras": 250,
-      "hora": "11:05:33"
+      "hora": "11:05:33",
+      "red": "linkedin"
     },
     {
       "id": "h6",
@@ -580,7 +584,8 @@
       "resumen": "Telechea dice que ahorrar en pesos sigue rindiendo más que en dólares, pero que la diferencia se viene achicando y hay que estar atentos.",
       "nivel": "normal",
       "diasAtras": 160,
-      "hora": "09:44:50"
+      "hora": "09:44:50",
+      "red": "linkedin"
     },
     {
       "id": "h11",
@@ -670,7 +675,8 @@
       "resumen": "Sofía Echart dice que desdolarizar no es obligar a nadie sino lograr que ahorrar en pesos tenga sentido, y que para eso hace falta una inflación baja y estable.",
       "nivel": "critica",
       "diasAtras": 110,
-      "hora": "19:26:14"
+      "hora": "19:26:14",
+      "red": "linkedin"
     },
     {
       "id": "h14",
@@ -695,7 +701,8 @@
       "resumen": "Lesca cuenta que presentaron un proyecto para actualizar las franjas del IRPF por inflación y dice que es de justicia con los trabajadores.",
       "nivel": "normal",
       "diasAtras": 100,
-      "hora": "11:38:47"
+      "hora": "11:38:47",
+      "red": "facebook"
     },
     {
       "id": "h15",
@@ -751,7 +758,8 @@
       "resumen": "Bruno Telechea dice que ve el dólar estable hasta fin de año porque el mercado ya tiene descontada la baja de tasas.",
       "nivel": "critica",
       "diasAtras": 75,
-      "hora": "09:21:03"
+      "hora": "09:21:03",
+      "red": "linkedin"
     },
     {
       "id": "h17",
@@ -921,7 +929,8 @@
       "resumen": "Telechea dice que el dólar repuntó por primera vez en meses y avisa que, si el repunte se confirma, cambia la cuenta para los que ahorran en pesos.",
       "nivel": "critica",
       "diasAtras": 14,
-      "hora": "11:16:40"
+      "hora": "11:16:40",
+      "red": "linkedin"
     },
     {
       "id": "h23",
@@ -951,7 +960,8 @@
       "resumen": "Sofía Echart dice que, con la baja de tasas, los créditos hipotecarios en unidades indexadas empiezan a ser más accesibles.",
       "nivel": "critica",
       "diasAtras": 12,
-      "hora": "18:48:27"
+      "hora": "18:48:27",
+      "red": "linkedin"
     },
     {
       "id": "h24",
@@ -1006,7 +1016,8 @@
       "resumen": "Lesca dice que este año el gasto público creció más que la economía y que, así, el déficit no va a bajar.",
       "nivel": "silenciosa",
       "diasAtras": 6,
-      "hora": "16:22:09"
+      "hora": "16:22:09",
+      "red": "facebook"
     },
     {
       "id": "h26",
@@ -1032,7 +1043,8 @@
       "resumen": "Telechea dice que esta semana el dólar volvió a subir fuerte en Argentina y que, por ahora, el impacto en Uruguay es acotado.",
       "nivel": "critica",
       "diasAtras": 4,
-      "hora": "10:59:37"
+      "hora": "10:59:37",
+      "red": "linkedin"
     },
     {
       "id": "h27",

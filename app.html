@@ -213,7 +213,7 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
 </style>
 </head>
 <body>
-<div class="aviso-muestra" role="note"><div class="fila-in"><b>Muestra</b><span>Mensajes y personas inventados. No representan opiniones reales.</span></div></div>
+<div class="aviso-muestra" role="note"><div class="fila-in"><b>Muestra</b><span>Mensajes y personas ficticios, de ejemplo. En la versión completa son publicaciones reales.</span></div></div>
 <header class="top">
   <div class="top-row">
     <a class="marca" href="./"><span class="punto" id="punto"></span>Radar de Opinión</a>
@@ -401,7 +401,7 @@ function aviso(texto) {
   clearTimeout(aviso.t); aviso.t = setTimeout(() => (a.hidden = true), 3500);
 }
 document.addEventListener("click", (e) => {
-  if (e.target.closest("[data-original]")) { e.preventDefault(); aviso("En la muestra no hay publicación real. En la versión completa, esto abre el post original en X."); }
+  if (e.target.closest("[data-original]")) { e.preventDefault(); aviso("En la muestra no hay publicación real. En la versión completa, esto abre la publicación original en la red donde se hizo."); }
 });
 
 // ---------- 1. Ingreso simulado ----------
@@ -514,7 +514,7 @@ function tarjeta(m, nueva) {
   const prons = (m.pronosticos || []).filter((p) => p.direccion !== "sin_pronostico" && FLECHA[p.direccion])
     .map((p) => `<span class="pron ${p.direccion}">${esc(nombreTema(p.tema))} ${FLECHA[p.direccion]}</span>`).join("");
   return `<article class="pub ${avisa ? m.nivel : ""}${silenciado ? " silenciado" : ""}${nueva ? " nueva entra" : ""}"><div class="franja"></div><div class="cuerpo">
-    <div class="cab"><span class="hora">${fmtHora.format(m.fecha)}</span><span class="quien">${esc(m.nombre)}</span><span class="usuario">@${esc(m.usuario)} · X</span><span class="ficticio">${esc(m.etiqueta)}</span></div>
+    <div class="cab"><span class="hora">${fmtHora.format(m.fecha)}</span><span class="quien">${esc(m.nombre)}</span><span class="usuario">${m.red === "linkedin" ? "LinkedIn" : m.red === "facebook" ? "Facebook" : "@" + esc(m.usuario) + " · X"}</span><span class="ficticio">${esc(m.etiqueta)}</span></div>
     <div class="cargo">${esc(m.cargo)}</div>
     <p class="texto">${esc(m.texto)}</p>
     <p class="res">${esc(m.resumen)}${m.postura ? ` · postura: ${POSTURA[m.postura] || m.postura}` : ""}</p>
