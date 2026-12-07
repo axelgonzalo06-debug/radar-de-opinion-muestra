@@ -176,6 +176,7 @@ section{padding:64px 0;scroll-margin-top:68px}
 
 /* A quién escuchás */
 .escuchar{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.escuchar>*{min-width:0}
 .panel-ref{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px 14px;box-shadow:0 18px 40px -26px rgba(0,0,0,.3)}
 .panel-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .panel-cab b{font-size:16px}
@@ -193,6 +194,20 @@ section{padding:64px 0;scroll-margin-top:68px}
 .llave::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
 .llave[aria-checked="true"]{background:var(--accent)}
 .llave[aria-checked="true"]::after{transform:translateX(18px)}
+.buscador input{border:0;background:transparent;outline:0;flex:1;min-width:0;font-size:14.5px;color:var(--ink)}
+.buscador:focus-within{border-color:var(--accent)}
+.filtros{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--muted);cursor:pointer}
+.filtro[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.masivo{display:flex;gap:16px;justify-content:flex-end;padding:2px 0 4px}
+.link-btn{border:0;background:none;padding:2px 0;color:var(--accent);font-size:13.5px;font-weight:600;cursor:pointer}
+.lista-ref{max-height:392px;overflow-y:auto;margin-right:-8px;padding-right:8px;border-top:1px solid var(--line)}
+.ref.vacio .ini{background:var(--soft)}
+.barra-gris{display:block;height:10px;border-radius:5px;background:var(--soft);margin:3px 0 7px}
+.ref.vacio small{font-family:var(--f-mono);font-size:11.5px}
+.llave:disabled{cursor:default}
+.sin-res{color:var(--muted);font-size:14px;padding:18px 0}
 .mas-ref{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0 2px;color:var(--muted);font-size:13.5px}
 @media (max-width: 860px){.escuchar{grid-template-columns:1fr;gap:28px}}
 @media (max-width: 420px){.ref-estado{display:none}}
@@ -364,44 +379,19 @@ footer b{color:var(--ink)}
         <ul class="lista-ok">
           <li>Arrancás escuchando a todos: no hace falta configurar nada.</li>
           <li>Apagás a quien no te interesa, con un toque.</li>
+          <li>Buscás por nombre o filtrás por tipo: economistas, políticos, periodistas, autoridades.</li>
           <li>Lo que publique igual queda guardado, por si después lo querés buscar.</li>
           <li>Lo cambiás cuando quieras.</li>
         </ul>
       </div>
-      <div class="panel-ref" aria-label="Ejemplo de lista de referentes con datos inventados">
-        <div class="panel-cab"><b>A quién escuchás</b><span id="cuentaRef">escuchás 4 de 5</span></div>
-        <div class="buscador" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Buscar por nombre o cargo</div>
-          <div class="ref">
-            <span class="ini" aria-hidden="true">VA</span>
-            <div class="ref-txt"><b>Valeria Aznárez</b> <span class="ficticio">ficticia</span><small>Economista jefa, Altamira Análisis</small></div>
-            <span class="ref-estado">Te avisa</span>
-            <button class="llave" type="button" role="switch" aria-checked="true" aria-label="Escuchar a Valeria Aznárez"></button>
-          </div>
-          <div class="ref">
-            <span class="ini" aria-hidden="true">JL</span>
-            <div class="ref-txt"><b>Joaquín Lesca</b> <span class="ficticio">ficticio</span><small>Diputado</small></div>
-            <span class="ref-estado">Te avisa</span>
-            <button class="llave" type="button" role="switch" aria-checked="true" aria-label="Escuchar a Joaquín Lesca"></button>
-          </div>
-          <div class="ref">
-            <span class="ini" aria-hidden="true">RQ</span>
-            <div class="ref-txt"><b>Renata Quiñones</b> <span class="ficticio">ficticia</span><small>Periodista económica</small></div>
-            <span class="ref-estado">Te avisa</span>
-            <button class="llave" type="button" role="switch" aria-checked="true" aria-label="Escuchar a Renata Quiñones"></button>
-          </div>
-          <div class="ref off">
-            <span class="ini" aria-hidden="true">BT</span>
-            <div class="ref-txt"><b>Bruno Telechea</b> <span class="ficticio">ficticio</span><small>Analista de mercados, Mirador Finanzas</small></div>
-            <span class="ref-estado">Silenciado</span>
-            <button class="llave" type="button" role="switch" aria-checked="false" aria-label="Escuchar a Bruno Telechea"></button>
-          </div>
-          <div class="ref">
-            <span class="ini" aria-hidden="true">SE</span>
-            <div class="ref-txt"><b>Sofía Echart</b> <span class="ficticio">ficticia</span><small>Docente de finanzas</small></div>
-            <span class="ref-estado">Te avisa</span>
-            <button class="llave" type="button" role="switch" aria-checked="true" aria-label="Escuchar a Sofía Echart"></button>
-          </div>
-        <div class="mas-ref"><span>+ más de 125 referentes en la versión completa</span><span class="ejemplo-marca">Ejemplo · tocá los interruptores</span></div>
+      <div class="panel-ref" aria-label="Ejemplo del panel de referentes, con datos inventados">
+        <div class="panel-cab"><b>Elegí a quién escuchar</b><span id="cuentaRef"></span></div>
+        <label class="buscador"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="buscaRef" type="search" placeholder="Buscar por nombre o cargo" autocomplete="off"></label>
+        <div class="filtros" id="filtrosRef" role="group" aria-label="Filtrar por tipo"></div>
+        <div class="masivo"><button type="button" class="link-btn" data-todos="1">Prender todos</button><button type="button" class="link-btn" data-todos="0">Apagar todos</button></div>
+        <div class="lista-ref" id="listaRef"></div>
+        <div class="mas-ref"><span id="masRef"></span><span class="ejemplo-marca">Ejemplo · datos inventados</span></div>
+      </div>
       </div>
     </div>
   </section>
@@ -479,14 +469,63 @@ for (const a of document.querySelectorAll("[data-contacto-link]")) a.href = "mai
 if (!CONTACTO) for (const el of document.querySelectorAll("[data-si-contacto]")) el.remove();
 </script>
 <script data-comun>
-// Ejemplo de "A quién escuchás": los interruptores se pueden tocar.
-const llaves = [...document.querySelectorAll(".panel-ref .llave")];
-const contarRef = () => (document.getElementById("cuentaRef").textContent = `escuchás ${llaves.filter((b) => b.getAttribute("aria-checked") === "true").length} de ${llaves.length}`);
-for (const b of llaves) b.addEventListener("click", () => {
-  const on = b.getAttribute("aria-checked") !== "true", fila = b.closest(".ref");
-  b.setAttribute("aria-checked", String(on)); fila.classList.toggle("off", !on);
-  fila.querySelector(".ref-estado").textContent = on ? "Te avisa" : "Silenciado"; contarRef();
+// Ejemplo del panel "Elegí a quién escuchar": 5 personas inventadas que se pueden tocar y el resto
+// de la base como filas grises (en la versión completa son referentes reales). Todo arranca prendido.
+const TIPOS = { economista: "Economistas", politico: "Políticos", periodista: "Periodistas", autoridad: "Autoridades", consultora: "Consultoras y medios" };
+const UNO = { economista: "Economista", politico: "Político", periodista: "Periodista", autoridad: "Autoridad", consultora: "Consultora o medio" };
+const TOTAL = 132;
+const reparto = { economista: 50, politico: 30, periodista: 20, autoridad: 12, consultora: 15 }; // filas grises por tipo
+const gente = [
+  { ini: "VA", nombre: "Valeria Aznárez", cargo: "Economista jefa, Altamira Análisis", etq: "ficticia", tipo: "economista", on: true },
+  { ini: "JL", nombre: "Joaquín Lesca", cargo: "Diputado", etq: "ficticio", tipo: "politico", on: true },
+  { ini: "RQ", nombre: "Renata Quiñones", cargo: "Periodista económica", etq: "ficticia", tipo: "periodista", on: true },
+  { ini: "BT", nombre: "Bruno Telechea", cargo: "Analista de mercados, Mirador Finanzas", etq: "ficticio", tipo: "economista", on: false },
+  { ini: "SE", nombre: "Sofía Echart", cargo: "Docente de finanzas", etq: "ficticia", tipo: "economista", on: true },
+];
+const grises = Object.entries(reparto).flatMap(([tipo, n]) => Array.from({ length: n }, (_, k) => ({ tipo, on: true, k })));
+let filtro = "todos";
+const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const llave = (on, extra) => `<button class="llave" type="button" role="switch" aria-checked="${on}" ${extra}></button>`;
+const sinTilde = (t) => t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+
+function pintarPanel() {
+  const q = sinTilde(document.getElementById("buscaRef").value.trim());
+  const entra = (p) => filtro === "todos" || p.tipo === filtro;
+  const nombres = gente.map((p, i) => ({ ...p, i })).filter((p) => entra(p) && (!q || sinTilde(p.nombre + " " + p.cargo).includes(q)));
+  const grisesVista = q ? [] : grises.filter(entra);
+  const MOSTRAR = 8;
+  let html = nombres.map((p) => `<div class="ref${p.on ? "" : " off"}"><span class="ini" aria-hidden="true">${p.ini}</span>
+    <div class="ref-txt"><b>${escH(p.nombre)}</b> <span class="ficticio">${p.etq}</span><small>${escH(p.cargo)}</small></div>
+    <span class="ref-estado">${p.on ? "Te avisa" : "Silenciado"}</span>${llave(p.on, `data-i="${p.i}" aria-label="Escuchar a ${escH(p.nombre)}"`)}</div>`).join("");
+  html += grisesVista.slice(0, MOSTRAR).map((g, k) => `<div class="ref vacio${g.on ? "" : " off"}" aria-hidden="true"><span class="ini"></span>
+    <div class="ref-txt"><span class="barra-gris" style="width:${42 + ((k * 37) % 40)}%"></span><small>${UNO[g.tipo]} · en la versión completa</small></div>
+    ${llave(g.on, "disabled tabindex=\"-1\"")}</div>`).join("");
+  if (!html) html = `<p class="sin-res">En esta muestra no hay nadie con ese nombre. En la versión completa buscás entre los ${TOTAL}.</p>`;
+  document.getElementById("listaRef").innerHTML = html;
+  const resto = grisesVista.length - Math.min(MOSTRAR, grisesVista.length);
+  document.getElementById("masRef").textContent = q ? "" : resto > 0 ? `+ ${resto} ${filtro === "todos" ? "referentes" : TIPOS[filtro].toLowerCase()} más` : "";
+  const prendidos = gente.filter((p) => p.on).length + grises.filter((g) => g.on).length;
+  document.getElementById("cuentaRef").textContent = `escuchás ${prendidos} de ${TOTAL}`;
+}
+document.getElementById("filtrosRef").innerHTML = [["todos", "Todos"], ...Object.entries(TIPOS)]
+  .map(([v, t]) => `<button type="button" class="filtro" data-f="${v}" aria-pressed="${v === "todos"}">${t}</button>`).join("");
+document.getElementById("filtrosRef").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-f]"); if (!b) return;
+  filtro = b.dataset.f;
+  for (const x of document.querySelectorAll(".filtro")) x.setAttribute("aria-pressed", String(x === b));
+  pintarPanel();
 });
+document.getElementById("listaRef").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-i]"); if (!b) return;
+  gente[b.dataset.i].on = !gente[b.dataset.i].on; pintarPanel();
+});
+for (const b of document.querySelectorAll("[data-todos]")) b.addEventListener("click", () => {
+  const on = b.dataset.todos === "1", entra = (p) => filtro === "todos" || p.tipo === filtro;
+  for (const p of [...gente, ...grises]) if (entra(p)) p.on = on;
+  pintarPanel();
+});
+document.getElementById("buscaRef").addEventListener("input", pintarPanel);
+pintarPanel();
 </script>
 </body>
 </html>
