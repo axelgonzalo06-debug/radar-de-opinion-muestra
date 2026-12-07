@@ -249,7 +249,7 @@ footer b{color:var(--ink)}
     <span class="etq-muestra">muestra gratuita</span>
     <nav>
       <a class="link" href="#como">Cómo funciona</a>
-      <a class="link" href="#escuchar">A quién escuchás</a>
+      <a class="link" href="#escuchar">A quién leés</a>
       <a class="link" href="#temas">Temas</a>
       <a class="btn" href="app.html">Probar</a>
     </nav>
@@ -309,7 +309,7 @@ footer b{color:var(--ink)}
       <p class="intro-sec">Vos elegís a quién seguir. La app hace el resto: lee, entiende y te avisa solo lo que importa.</p>
       <div class="pasos">
         <div class="paso">
-          <div class="num"><i>1</i>Escucha</div>
+          <div class="num"><i>1</i>Lee</div>
           <h3>Sigue a los referentes</h3>
           <p>Lee lo que publican en X los economistas, políticos y periodistas que elijas, apenas lo publican.</p>
           <div class="ejemplo">
@@ -374,10 +374,10 @@ footer b{color:var(--ink)}
     <div class="envoltura escuchar">
       <div>
         <p class="sobre">Vos decidís</p>
-        <h2 class="titulo-sec">Escuchá solo a quien te interesa</h2>
-        <p class="intro-sec" style="margin-bottom:0">Radar de Opinión trae una base de más de 130 referentes de la economía uruguaya: economistas, políticos, periodistas y autoridades. De entrada los escuchás a todos. Si hay alguien que no te interesa, lo apagás y deja de avisarte.</p>
+        <h2 class="titulo-sec">Leé solo a quien te interesa</h2>
+        <p class="intro-sec" style="margin-bottom:0">Radar de Opinión trae una base de más de 130 referentes de la economía uruguaya: economistas, políticos, periodistas y autoridades. De entrada los leés a todos. Si hay alguien que no te interesa, lo apagás y deja de avisarte.</p>
         <ul class="lista-ok">
-          <li>Arrancás escuchando a todos: no hace falta configurar nada.</li>
+          <li>Arrancás leyendo a todos: no hace falta configurar nada.</li>
           <li>Apagás a quien no te interesa, con un toque.</li>
           <li>Buscás por nombre o filtrás por tipo: economistas, políticos, periodistas, autoridades.</li>
           <li>Lo que publique igual queda guardado, por si después lo querés buscar.</li>
@@ -385,7 +385,7 @@ footer b{color:var(--ink)}
         </ul>
       </div>
       <div class="panel-ref" aria-label="Ejemplo del panel de referentes, con datos inventados">
-        <div class="panel-cab"><b>Elegí a quién escuchar</b><span id="cuentaRef"></span></div>
+        <div class="panel-cab"><b>Elegí a quién leer</b><span id="cuentaRef"></span></div>
         <label class="buscador"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="buscaRef" type="search" placeholder="Buscar por nombre o cargo" autocomplete="off"></label>
         <div class="filtros" id="filtrosRef" role="group" aria-label="Filtrar por tipo"></div>
         <div class="masivo"><button type="button" class="link-btn" data-todos="1">Prender todos</button><button type="button" class="link-btn" data-todos="0">Apagar todos</button></div>
@@ -496,7 +496,7 @@ function pintarPanel() {
   const MOSTRAR = 8;
   let html = nombres.map((p) => `<div class="ref${p.on ? "" : " off"}"><span class="ini" aria-hidden="true">${p.ini}</span>
     <div class="ref-txt"><b>${escH(p.nombre)}</b> <span class="ficticio">${p.etq}</span><small>${escH(p.cargo)}</small></div>
-    <span class="ref-estado">${p.on ? "Te avisa" : "Silenciado"}</span>${llave(p.on, `data-i="${p.i}" aria-label="Escuchar a ${escH(p.nombre)}"`)}</div>`).join("");
+    <span class="ref-estado">${p.on ? "Te avisa" : "Silenciado"}</span>${llave(p.on, `data-i="${p.i}" aria-label="Leer a ${escH(p.nombre)}"`)}</div>`).join("");
   html += grisesVista.slice(0, MOSTRAR).map((g, k) => `<div class="ref vacio${g.on ? "" : " off"}" aria-hidden="true"><span class="ini"></span>
     <div class="ref-txt"><span class="barra-gris" style="width:${42 + ((k * 37) % 40)}%"></span><small>${UNO[g.tipo]} · en la versión completa</small></div>
     ${llave(g.on, "disabled tabindex=\"-1\"")}</div>`).join("");
@@ -505,7 +505,7 @@ function pintarPanel() {
   const resto = grisesVista.length - Math.min(MOSTRAR, grisesVista.length);
   document.getElementById("masRef").textContent = q ? "" : resto > 0 ? `+ ${resto} ${filtro === "todos" ? "referentes" : TIPOS[filtro].toLowerCase()} más` : "";
   const prendidos = gente.filter((p) => p.on).length + grises.filter((g) => g.on).length;
-  document.getElementById("cuentaRef").textContent = `escuchás ${prendidos} de ${TOTAL}`;
+  document.getElementById("cuentaRef").textContent = `leés ${prendidos} de ${TOTAL}`;
 }
 document.getElementById("filtrosRef").innerHTML = [["todos", "Todos"], ...Object.entries(TIPOS)]
   .map(([v, t]) => `<button type="button" class="filtro" data-f="${v}" aria-pressed="${v === "todos"}">${t}</button>`).join("");

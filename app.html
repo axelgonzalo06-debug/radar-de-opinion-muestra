@@ -78,7 +78,7 @@ main{max-width:1100px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-ri
 .elegir{margin:6px 0 18px;padding-top:18px;border-top:1px solid var(--line)}
 .elegir h2{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
 
-/* Panel "Elegí a quién escuchar" (igual al de la portada) */
+/* Panel "Elegí a quién leer" (igual al de la portada) */
 .panel-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .panel-cab b{font-size:16px}
 .panel-cab span{font:500 12px var(--f-mono);color:var(--muted)}
@@ -250,8 +250,8 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
     <h1>Así vas a ver los avisos</h1>
     <p>Esto es una demostración. Los mensajes que vas a ver son inventados y las personas no existen: sirven para mostrarte cómo te llegarían los avisos. En la versión completa, los avisos son publicaciones reales de los referentes que elijas, en el momento en que las publican.</p>
     <div class="elegir">
-      <h2>Elegí a quién querés escuchar</h2>
-      <p class="chico">De entrada escuchás a todos los referentes de la base. Apagá a los que no te interesen: lo que publiquen se guarda, pero no te avisa. Lo podés cambiar después en la pestaña Líderes.</p>
+      <h2>Elegí a quién querés leer</h2>
+      <p class="chico">De entrada leés a todos los referentes de la base. Apagá a los que no te interesen: lo que publiquen se guarda, pero no te avisa. Lo podés cambiar después en la pestaña Líderes.</p>
       <div id="lugarPanelAntes">
         <div id="panelRef">
           <div class="panel-cab"><b>Referentes</b><span id="cuentaRef"></span></div>
@@ -348,7 +348,7 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
   </section>
 
   <section id="tab-lideres" hidden>
-    <p class="resumen">Prendé o apagá a quién escuchar. Los cambios valen desde el próximo mensaje.</p>
+    <p class="resumen">Prendé o apagá a quién leer. Los cambios valen desde el próximo mensaje.</p>
     <div class="caja lideres-tab" id="lugarPanelLideres"></div>
   </section>
 </main>
@@ -428,7 +428,7 @@ const cargar = fetch("mensajes.json").then((r) => r.json()).then((j) => {
 });
 const nombreTema = (id) => datos?.temas[id] || id;
 
-// ---------- 2. Panel "Elegí a quién escuchar" ----------
+// ---------- 2. Panel "Elegí a quién leer" ----------
 // 5 personas inventadas que se pueden tocar; el resto de la base, como filas grises (sin nombres reales).
 const TIPOS = { economista: "Economistas", politico: "Políticos", periodista: "Periodistas", autoridad: "Autoridades", consultora: "Consultoras y medios" };
 const UNO = { economista: "Economista", politico: "Político", periodista: "Periodista", autoridad: "Autoridad", consultora: "Consultora o medio" };
@@ -447,7 +447,7 @@ function pintarPanel() {
   const MOSTRAR = 6;
   let html = nombres.map((p) => { const on = escuchados.has(p.usuario); return `<div class="ref${on ? "" : " off"}"><span class="ini" aria-hidden="true">${esc(p.ini)}</span>
     <div class="ref-txt"><b>${esc(p.nombre)}</b> <span class="ficticio">${esc(p.etiqueta)}</span><small>${esc(p.cargo)}</small></div>
-    <span class="ref-estado">${on ? "Te avisa" : "Silenciado"}</span>${llave(on, `data-u="${esc(p.usuario)}" aria-label="Escuchar a ${esc(p.nombre)}"`)}</div>`; }).join("");
+    <span class="ref-estado">${on ? "Te avisa" : "Silenciado"}</span>${llave(on, `data-u="${esc(p.usuario)}" aria-label="Leer a ${esc(p.nombre)}"`)}</div>`; }).join("");
   html += vistaGris.slice(0, MOSTRAR).map((g, k) => `<div class="ref vacio${g.on ? "" : " off"}" aria-hidden="true"><span class="ini"></span>
     <div class="ref-txt"><span class="barra-gris" style="width:${42 + ((k * 37) % 40)}%"></span><small>${UNO[g.tipo]} · en la versión completa</small></div>
     ${llave(g.on, 'disabled tabindex="-1"')}</div>`).join("");
@@ -456,8 +456,8 @@ function pintarPanel() {
   const resto = vistaGris.length - Math.min(MOSTRAR, vistaGris.length);
   $("#masRef").textContent = q ? "" : resto > 0 ? `+ ${resto} ${filtro === "todos" ? "referentes" : TIPOS[filtro].toLowerCase()} más` : "";
   const n = personas.filter((p) => escuchados.has(p.usuario)).length + grises.filter((g) => g.on).length;
-  $("#cuentaRef").textContent = `escuchás ${n} de ${TOTAL}`;
-  $("#escuchas").innerHTML = `Escuchás a <b>${n} de ${TOTAL}</b> referentes · <a href="#" data-ir="lideres">Cambiar</a>`;
+  $("#cuentaRef").textContent = `leés ${n} de ${TOTAL}`;
+  $("#escuchas").innerHTML = `Leés a <b>${n} de ${TOTAL}</b> referentes · <a href="#" data-ir="lideres">Cambiar</a>`;
 }
 $("#filtrosRef").innerHTML = [["todos", "Todos"], ...Object.entries(TIPOS)].map(([v, t]) => `<button type="button" class="filtro" data-f="${v}" aria-pressed="${v === "todos"}">${t}</button>`).join("");
 $("#filtrosRef").addEventListener("click", (e) => {
@@ -495,7 +495,7 @@ function tarjeta(m, nueva) {
   const silenciado = !escuchados.has(m.usuario);
   const avisa = !silenciado && (m.nivel === "critica" || m.nivel === "normal");
   const otroPais = !m.paises.includes(PAIS);
-  const etqNivel = silenciado ? `<span class="tag sin">No lo escuchás · sin aviso</span>`
+  const etqNivel = silenciado ? `<span class="tag sin">No lo leés · sin aviso</span>`
     : avisa ? `<span class="tag ${m.nivel}">${NIVEL[m.nivel]}</span>`
     : `<span class="tag sin">${otroPais ? "Otro país · sin aviso" : "Sin aviso"}</span>`;
   const prons = (m.pronosticos || []).filter((p) => p.direccion !== "sin_pronostico" && FLECHA[p.direccion])
