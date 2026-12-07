@@ -54,6 +54,17 @@ main{padding:22px 0 80px}
 .antes .chico{color:var(--muted);font-size:14px}
 .antes .btn{width:100%;padding:13px;font-size:16.5px;margin-top:6px}
 
+/* Ingreso simulado (solo en la versión pública) */
+.pestanas{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;padding:4px;margin:4px 0 14px}
+.pestanas button{border:0;background:none;border-radius:7px;padding:8px;font-weight:600;color:var(--muted);cursor:pointer}
+.pestanas button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.campo{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.campo span{font:500 11px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.campo input{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px 13px;font-size:16px;color:var(--ink);min-width:0}
+.campo input:focus{border-color:var(--accent);outline:0}
+.error{color:var(--crit);font-size:14px;margin:4px 0 0;min-height:1.3em}
+.nota-priv{display:flex;gap:8px;align-items:flex-start;background:var(--accent-soft);color:var(--ink);border-radius:9px;padding:10px 12px;font-size:14px;margin:6px 0 4px}
+.nota-priv b{color:var(--accent)}
 /* Elegir a quién escuchar */
 .elegir{margin:6px 0 18px;padding-top:18px;border-top:1px solid var(--line)}
 .elegir h2{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
@@ -144,6 +155,21 @@ main{padding:22px 0 80px}
 </header>
 
 <main class="envoltura">
+  <section class="antes" id="ingreso" hidden>
+    <span class="rot">Ingresar</span>
+    <h1>Entrá a la prueba</h1>
+    <p>En la versión completa te registrás con tu correo o tu número de celular. Probalo acá: escribí cualquiera de los dos y entrá.</p>
+    <form id="formIngreso" novalidate>
+      <div class="pestanas" role="tablist" aria-label="Cómo querés entrar">
+        <button type="button" role="tab" aria-selected="true" data-modo="correo">Correo</button>
+        <button type="button" role="tab" aria-selected="false" data-modo="celular">Celular</button>
+      </div>
+      <label class="campo"><span id="rotDato">Tu correo</span><input id="dato" type="email" inputmode="email" autocomplete="email" placeholder="nombre@empresa.com" maxlength="120"></label>
+      <p class="error" id="errorIngreso" role="alert"></p>
+      <p class="nota-priv"><b>✓</b><span>Es solo para la prueba: no guardamos ni enviamos lo que escribas.</span></p>
+      <button class="btn" type="submit">Ingresar</button>
+    </form>
+  </section>
   <section class="antes" id="antes">
     <span class="rot">Antes de empezar</span>
     <h1>Así vas a ver los avisos</h1>
@@ -196,6 +222,27 @@ for (const el of document.querySelectorAll("[data-contacto]")) el.textContent = 
 for (const a of document.querySelectorAll("[data-contacto-link]")) a.href = "mailto:" + CONTACTO;
 if (!CONTACTO) for (const el of document.querySelectorAll("[data-si-contacto]")) el.remove();
 
+// En la versión pública (GitHub Pages) se muestra un ingreso simulado: no guarda ni envía nada.
+const INGRESO_SIMULADO = true;
+let modo = "correo";
+const EJEMPLO = { correo: ["Tu correo", "email", "email", "nombre@empresa.com", "email"], celular: ["Tu celular", "tel", "tel", "099 123 456", "tel"] };
+if (INGRESO_SIMULADO) { $("#ingreso").hidden = false; $("#antes").hidden = true; }
+document.querySelector(".pestanas").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-modo]"); if (!b) return;
+  modo = b.dataset.modo;
+  for (const x of document.querySelectorAll("[data-modo]")) x.setAttribute("aria-selected", String(x === b));
+  const [rot, tipo, im, ph, ac] = EJEMPLO[modo], inp = $("#dato");
+  $("#rotDato").textContent = rot; inp.type = tipo; inp.inputMode = im; inp.placeholder = ph; inp.autocomplete = ac;
+  inp.value = ""; $("#errorIngreso").textContent = ""; inp.focus();
+});
+$("#formIngreso").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $("#dato").value.trim();
+  const ok = modo === "correo" ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : /^\+?[\d\s-]{8,18}$/.test(v) && v.replace(/\D/g, "").length >= 8;
+  if (!ok) { $("#errorIngreso").textContent = modo === "correo" ? "Revisá el correo: parece que no está completo." : "Revisá el número: tiene que tener al menos 8 dígitos."; return $("#dato").focus(); }
+  $("#dato").value = ""; // no queda guardado en ningún lado
+  $("#ingreso").hidden = true; $("#antes").hidden = false; scrollTo(0, 0);
+});
 let personas = [], escuchados = new Set();
 let datos = null, i = 0, reloj = null, pausado = false, audio = null, sinLeer = 0;
 const titulo = document.title;
