@@ -151,6 +151,8 @@ input[type=text],input[type=search],input[type=date],input[type=email],input[typ
 .pub>.franja{background:var(--line)}
 .pub.critica>.franja{background:var(--crit)} .pub.normal>.franja{background:var(--norm)}
 .pub.silenciado{opacity:.62}
+.red-chip{font:700 10.5px var(--f-ui);letter-spacing:.02em;padding:2px 7px;border-radius:999px;color:#fff;background:#111;white-space:nowrap}
+.red-chip.linkedin{background:#0A66C2}.red-chip.facebook{background:#1877F2}
 .avisos-cel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
 .avisos-cel p{margin:0;color:var(--muted);font-size:13px}
 .avisos-cel .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -514,7 +516,7 @@ function tarjeta(m, nueva) {
   const prons = (m.pronosticos || []).filter((p) => p.direccion !== "sin_pronostico" && FLECHA[p.direccion])
     .map((p) => `<span class="pron ${p.direccion}">${esc(nombreTema(p.tema))} ${FLECHA[p.direccion]}</span>`).join("");
   return `<article class="pub ${avisa ? m.nivel : ""}${silenciado ? " silenciado" : ""}${nueva ? " nueva entra" : ""}"><div class="franja"></div><div class="cuerpo">
-    <div class="cab"><span class="hora">${fmtHora.format(m.fecha)}</span><span class="quien">${esc(m.nombre)}</span><span class="usuario">${m.red === "linkedin" ? "LinkedIn" : m.red === "facebook" ? "Facebook" : "@" + esc(m.usuario) + " · X"}</span><span class="ficticio">${esc(m.etiqueta)}</span></div>
+    <div class="cab"><span class="hora">${fmtHora.format(m.fecha)}</span><span class="quien">${esc(m.nombre)}</span><span class="red-chip ${m.red || "x"}">${NOMBRE_RED[m.red || "x"]}</span>${(m.red || "x") === "x" ? `<span class="usuario">@${esc(m.usuario)}</span>` : ""}<span class="ficticio">${esc(m.etiqueta)}</span></div>
     <div class="cargo">${esc(m.cargo)}</div>
     <p class="texto">${esc(m.texto)}</p>
     <p class="res">${esc(m.resumen)}${m.postura ? ` · postura: ${POSTURA[m.postura] || m.postura}` : ""}</p>
@@ -546,18 +548,19 @@ function sonar(nivel) {
     o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.3);
   });
 }
+const NOMBRE_RED = { x: "X", linkedin: "LinkedIn", facebook: "Facebook" };
 function avisar(m) {
   const tema = nombreTema(m.temas[0]) || "Economía";
   const t = document.createElement("div");
   t.className = "toast " + m.nivel; t.setAttribute("role", "status");
-  t.innerHTML = `<span class="ico">${m.nivel === "critica" ? "!" : "i"}</span><div><b>${NIVEL[m.nivel]} · ${esc(tema)}</b><span>${esc(m.nombre)} <span class="ficticio">${esc(m.etiqueta)}</span> habló de ${esc(tema.toLowerCase())}</span></div>`;
+  t.innerHTML = `<span class="ico">${m.nivel === "critica" ? "!" : "i"}</span><div><b>${NIVEL[m.nivel]} · ${esc(tema)}</b><span>${esc(m.nombre)} <span class="ficticio">${esc(m.etiqueta)}</span> habló en ${NOMBRE_RED[m.red || "x"]} de ${esc(tema.toLowerCase())}</span></div>`;
   document.body.append(t);
   setTimeout(() => t.remove(), 4200);
   sonar(m.nivel);
   if (document.hidden) document.title = `(${++sinLeer}) ${titulo}`;
   try {
     if ("Notification" in window && Notification.permission === "granted" && document.hidden)
-      notificar(`${NIVEL[m.nivel]} · ${tema} (muestra)`, { body: `${m.nombre} (${m.etiqueta}): ${m.texto.slice(0, 110)}…`, tag: m.id });
+      notificar(`${NIVEL[m.nivel]} · ${tema} (muestra)`, { body: `${m.nombre} (${m.etiqueta}) en ${NOMBRE_RED[m.red || "x"]}: ${m.texto.slice(0, 110)}…`, tag: m.id });
   } catch {}
 }
 // ---------- Avisos al celular (en la muestra: notificaciones del navegador mientras la página está abierta) ----------
