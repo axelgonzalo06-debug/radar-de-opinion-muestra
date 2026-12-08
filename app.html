@@ -156,6 +156,14 @@ input[type=text],input[type=search],input[type=date],input[type=email],input[typ
 .avisos-cel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
 .avisos-cel p{margin:0;color:var(--muted);font-size:13px}
 .avisos-cel .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.avisos-cel .wa{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.avisos-cel .wa-cab{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.avisos-cel .wa-cab i{width:22px;height:22px;border-radius:50%;background:#25D366;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.avisos-cel .wa ol{margin:0;padding-left:20px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:8px}
+.avisos-cel .wa code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--ink)}
+.avisos-cel .wa input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;width:160px;background:var(--panel);color:var(--ink)}
+.avisos-cel .wa .ok{color:var(--ink)}
+.avisos-cel .wa a.btn{text-decoration:none}
 .pub .cuerpo{padding:12px 16px 13px;min-width:0}
 .cab{display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
 .hora{font:500 13px var(--f-mono)}
@@ -241,7 +249,7 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
       <label class="campo"><span>Tu celular</span><input id="dato" type="tel" inputmode="tel" autocomplete="tel" placeholder="099 123 456" maxlength="20"></label>
       <label class="campo"><span>Contraseña</span><input id="claveIngreso" type="password" autocomplete="off" placeholder="Al menos 8 caracteres" maxlength="200"></label>
       <p class="error" id="errorIngreso" role="alert"></p>
-      <p class="nota-priv"><b>✓</b><span>Es solo para la prueba: no guardamos ni enviamos lo que escribas.</span></p>
+      <p class="nota-priv"><b>✓</b><span>Es solo para la prueba: no guardamos tu número ni tu contraseña. Si después activás WhatsApp, el número se usa solo para mandarte los avisos de la prueba.</span></p>
       <button class="btn" type="submit">Ingresar</button>
     </form>
   </section>
@@ -286,6 +294,17 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
       </div>
       <p id="avisosEstado">Te avisa con sonido y con una notificación en el celular o la compu. En la versión completa te llega aunque tengas la app cerrada.</p>
       <p id="avisosIphone" hidden>En iPhone: primero tocá <b>Compartir</b> → <b>Agregar a inicio</b>, abrí Radar desde ese ícono y después activá los avisos.</p>
+      <div class="wa" id="wa" hidden>
+        <div class="wa-cab"><i aria-hidden="true">✓</i>Avisos por WhatsApp</div>
+        <ol id="waPasos">
+          <li id="waPasoUnir">Desde tu celular, mandá el mensaje de activación <code id="waCodigo"></code> al número de WhatsApp <b id="waNumero"></b>. Se hace una sola vez.
+            <div class="fila" style="margin-top:6px"><a class="btn sec chico" id="waAbrir" href="#" target="_blank" rel="noopener">Abrir WhatsApp con el mensaje listo</a></div></li>
+          <li>Escribí tu celular y activá: te llega un WhatsApp de prueba y, desde ahí, cada aviso de los referentes que elegiste.
+            <div class="fila" style="margin-top:6px"><input id="waCel" type="tel" inputmode="tel" autocomplete="tel" placeholder="099 123 456" maxlength="20" aria-label="Tu celular"><button class="btn chico" id="waActivar" type="button">Activar WhatsApp</button></div></li>
+        </ol>
+        <p id="waEstado"></p>
+        <div class="fila"><button class="btn sec chico" id="waDesactivar" type="button" hidden>Dejar de recibir por WhatsApp</button></div>
+      </div>
     </div>
     <div class="leyenda" aria-label="Qué significa cada color">
       <span class="c"><i></i>Crítica: suena y aparece primero</span>
@@ -412,6 +431,7 @@ $("#formIngreso").addEventListener("submit", (e) => {
   const ok = /^\+?[\d\s().-]{8,20}$/.test(v) && v.replace(/\D/g, "").length >= 8;
   if (!ok) { $("#errorIngreso").textContent = "Revisá el número: escribilo con el 09 adelante, por ejemplo 099 123 456."; return $("#dato").focus(); }
   if ($("#claveIngreso").value.length < 8) { $("#errorIngreso").textContent = "La contraseña tiene que tener al menos 8 caracteres."; return $("#claveIngreso").focus(); }
+  $("#waCel").value = v; // para activar WhatsApp sin escribirlo de nuevo (solo en memoria)
   $("#dato").value = ""; $("#claveIngreso").value = ""; // no queda guardado en ningún lado
   $("#ingreso").hidden = true; $("#antes").hidden = false; $("#cuenta").hidden = false; scrollTo(0, 0);
 });
@@ -586,6 +606,41 @@ $("#probarAviso").addEventListener("click", () => {
   aviso("Te mandamos un aviso de prueba.");
 });
 estadoAvisos();
+
+// ---------- Avisos por WhatsApp (los manda el servidor con Twilio; en la muestra, los mensajes ficticios) ----------
+const API_WA = "https://radar-opinion.vercel.app/api/muestra/whatsapp";
+let waCelular = "";   // el número que activó WhatsApp en esta prueba (solo en memoria)
+let waFallo = false;
+async function pedirWA(id) {
+  const r = await fetch(API_WA, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ celular: waCelular || $("#waCel").value, id }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "No se pudo mandar el WhatsApp.");
+}
+function estadoWA() {
+  const activo = !!waCelular;
+  $("#waPasos").hidden = activo; $("#waDesactivar").hidden = !activo;
+  $("#waEstado").innerHTML = activo ? `<b class="ok">WhatsApp activado para ${esc(waCelular)}.</b> Cada aviso de los referentes que elegiste te llega también por WhatsApp.` : "";
+}
+fetch(API_WA).then((r) => r.json()).then((c) => {
+  if (!c.disponible) return;
+  $("#wa").hidden = false;
+  $("#waAbrir").href = c.enlace; $("#waNumero").textContent = c.numero;
+  if (c.codigo) $("#waCodigo").textContent = c.codigo; else $("#waPasoUnir").hidden = true;
+  estadoWA();
+}).catch(() => {});
+$("#waActivar").addEventListener("click", async () => {
+  const v = $("#waCel").value.trim();
+  if (!(/^\+?[\d\s().-]{8,20}$/.test(v) && v.replace(/\D/g, "").length >= 8)) { $("#waEstado").textContent = "Revisá el número: escribilo con el 09 adelante, por ejemplo 099 123 456."; return $("#waCel").focus(); }
+  $("#waActivar").disabled = true; $("#waEstado").textContent = "Mandando un WhatsApp de prueba…";
+  try { waCelular = ""; await pedirWA("prueba"); waCelular = v; waFallo = false; aviso("Listo: te mandamos un WhatsApp de prueba."); estadoWA(); }
+  catch (err) { $("#waEstado").textContent = err.message; }
+  finally { $("#waActivar").disabled = false; }
+});
+$("#waDesactivar").addEventListener("click", () => { waCelular = ""; estadoWA(); aviso("Listo: no te mandamos más avisos por WhatsApp."); });
+function avisarWA(m) {
+  if (!waCelular) return;
+  pedirWA(m.id).catch((err) => { if (!waFallo) { waFallo = true; aviso(err.message); } });
+}
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { sinLeer = 0; document.title = titulo; } });
 
 function pintarVivo(nuevaId) {
@@ -600,7 +655,7 @@ function siguiente() {
   const m = { ...datos.mensajes[i++], fecha: new Date() };
   llegados.unshift(m);
   pintarVivo(m.id);
-  if (escuchados.has(m.usuario) && (m.nivel === "critica" || m.nivel === "normal")) avisar(m);
+  if (escuchados.has(m.usuario) && (m.nivel === "critica" || m.nivel === "normal")) { avisar(m); avisarWA(m); }
   $("#contador").textContent = `${i} de ${datos.mensajes.length} nuevos`;
   $("#txtEsperando").textContent = "Esperando el próximo mensaje…";
   buscar.hecho = false;
