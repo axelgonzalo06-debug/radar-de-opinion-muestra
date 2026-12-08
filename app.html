@@ -609,7 +609,7 @@ $("#probarAviso").addEventListener("click", () => {
 estadoAvisos();
 
 // ---------- Avisos por WhatsApp (los manda el servidor con Twilio; en la muestra, los mensajes ficticios) ----------
-const API_WA = "https://radar-opinion.vercel.app/api/muestra/whatsapp";
+const API_WA = "api/whatsapp";
 let waCelular = "";   // el número que activó WhatsApp en esta prueba (solo en memoria)
 let waFallo = false;
 async function pedirWA(id) {
