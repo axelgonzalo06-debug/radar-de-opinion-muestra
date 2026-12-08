@@ -1127,6 +1127,7 @@ var DIAS_SESION = 90;
 var SEGUNDOS_SESION = DIAS_SESION * 86400;
 
 // src/notify/whatsapp.ts
+import QRCode from "qrcode";
 import twilio from "twilio";
 function configWhatsApp(env = process.env) {
   const { TWILIO_ACCOUNT_SID: sid, TWILIO_AUTH_TOKEN: token, TWILIO_WHATSAPP_FROM: desde } = env;
@@ -1139,6 +1140,12 @@ function datosPublicos(c) {
   const numero = c.from.replace(/^whatsapp:/, "");
   const enlace = `https://wa.me/${numero.replace(/\D/g, "")}${c.codigo ? `?text=${encodeURIComponent(c.codigo)}` : ""}`;
   return { disponible: true, numero, codigo: c.codigo, enlace };
+}
+async function datosPublicosConQr(c) {
+  const d = datosPublicos(c);
+  if (!("enlace" in d) || !d.enlace) return d;
+  const qr = await QRCode.toString(d.enlace, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
+  return { ...d, qr };
 }
 function motivoError(err) {
   const codigo = err.code;
@@ -1232,7 +1239,7 @@ function crearWhatsAppMuestra(ruta = "/api/muestra/whatsapp") {
     };
     const c = configWhatsApp();
     if (req.method === "OPTIONS") return responder(204, null);
-    if (req.method === "GET") return responder(200, datosPublicos(c));
+    if (req.method === "GET") return responder(200, await datosPublicosConQr(c));
     if (req.method !== "POST") return responder(405, { error: "M\xE9todo no permitido." });
     if (!c) return responder(503, { error: "WhatsApp todav\xEDa no est\xE1 activado en la muestra." });
     let pedido;
