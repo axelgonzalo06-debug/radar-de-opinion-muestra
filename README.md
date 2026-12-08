@@ -5,9 +5,7 @@ con mensajes de ejemplo.
 
 **Las personas, cargos y mensajes son inventados.** No representan opiniones reales.
 
-Publicación: Vercel (proyecto conectado a este repo, sin comando de build). La carpeta `api/` es la función
-que manda los WhatsApp de la prueba; necesita en Vercel las variables TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN,
-TWILIO_WHATSAPP_FROM y TWILIO_SANDBOX_CODIGO. Sin ellas, la prueba funciona igual pero sin WhatsApp.
+Publicación: Vercel (proyecto radar-de-opinion-muestra, sin comando de build) en radardeopinion-prueba.hostup.uy.
 
 Estos archivos se generan automáticamente desde el repositorio principal (privado) con
 `npm run exportar-muestra`. No editarlos acá a mano: los cambios se pierden en la próxima exportación.

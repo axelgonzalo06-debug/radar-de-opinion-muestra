@@ -1,9 +1,0 @@
-{
-  "name": "radar-de-opinion-muestra",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "twilio": "^6.2.0",
-    "qrcode": "^1.5.4"
-  }
-}
