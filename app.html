@@ -212,7 +212,11 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
   .original{margin-left:0}
 }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.nota-tanda{background:var(--accent-soft, #eef6f3);border-radius:8px;padding:8px 10px;font-size:13px}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div class="aviso-muestra" role="note"><div class="fila-in"><b>Muestra</b><span>Mensajes y personas ficticios, de ejemplo, de X y LinkedIn. En la versión completa son publicaciones reales, de todas las redes que elijas.</span></div></div>
@@ -285,6 +289,7 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
         <button class="btn sec chico" id="probarAviso" type="button" hidden>Mandarme un aviso de prueba</button>
       </div>
       <p id="avisosEstado">Te avisa con sonido y con una notificación en el celular o la compu. En la versión completa te llega aunque tengas la app cerrada.</p>
+      <p id="avisosTanda" class="nota-tanda" hidden><b>En esta versión de prueba:</b> cuando actives los avisos, durante <b>2 minutos</b> te van a llegar <b>3 notificaciones ficticias</b>, aunque cierres la página, para que veas cómo funciona. Después se cortan solas.</p>
       <p id="avisosIphone" hidden>En iPhone: primero tocá <b>Compartir</b> → <b>Agregar a inicio</b>, abrí Radar desde ese ícono y después activá los avisos.</p>
     </div>
     <div class="leyenda" aria-label="Qué significa cada color">
@@ -551,6 +556,9 @@ function avisar(m) {
 }
 // ---------- Avisos al celular (en la muestra: notificaciones del navegador mientras la página está abierta) ----------
 const SW_MUESTRA = "sw.js";
+// Tanda de avisos con la página cerrada (solo en la landing publicada: ahí el exportador completa estos datos).
+const API_AVISOS = "api/avisos";
+const VAPID_MUESTRA = "BCCYkQlLQCw_k1YoWXFKZWrG6b0ep6ACPI61iLML7lBhCMaOAIKWJV_dVTaoFPISkrDWnkwXVs2qOtUKcR4QxGg";
 const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
 let registroSW = null;
 try { if ("serviceWorker" in navigator) navigator.serviceWorker.register(SW_MUESTRA).then((r) => (registroSW = r)).catch(() => {}); } catch {}
@@ -579,13 +587,30 @@ function estadoAvisos() {
 $("#permiso").addEventListener("click", async () => {
   try { await Notification.requestPermission(); } catch {}
   estadoAvisos();
-  if (Notification.permission === "granted") aviso("Listo: los avisos importantes te van a llegar a este dispositivo.");
+  if (Notification.permission !== "granted") return;
+  if (await pedirTanda()) aviso("Listo. En los próximos 2 minutos te llegan 3 avisos de ejemplo, aunque cierres la página.");
+  else aviso("Listo: los avisos importantes te van a llegar a este dispositivo.");
 });
+// Pide a la landing la tanda de 3 avisos en 2 minutos. Una sola vez por visita, para no molestar.
+async function pedirTanda() {
+  if (!API_AVISOS || !VAPID_MUESTRA || !("PushManager" in window)) return false;
+  try { if (sessionStorage.getItem("radar_tanda")) return false; } catch {}
+  try {
+    const reg = registroSW || await navigator.serviceWorker.ready;
+    const clave = Uint8Array.from(atob(VAPID_MUESTRA.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: clave });
+    const r = await fetch(API_AVISOS, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sub }), keepalive: true });
+    if (!r.ok) return false;
+    try { sessionStorage.setItem("radar_tanda", "1"); } catch {}
+    return true;
+  } catch { return false; }
+}
 $("#probarAviso").addEventListener("click", () => {
   notificar("Alerta · Inflación (muestra)", { body: "Así te llega un aviso: quién habló, de qué tema y la cita.", tag: "prueba" });
   aviso("Te mandamos un aviso de prueba.");
 });
 estadoAvisos();
+if (API_AVISOS && VAPID_MUESTRA && "PushManager" in window) $("#avisosTanda").hidden = false;
 
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { sinLeer = 0; document.title = titulo; } });
 

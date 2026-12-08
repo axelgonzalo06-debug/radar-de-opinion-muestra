@@ -174,6 +174,8 @@ section{padding:64px 0;scroll-margin-top:68px}
 .asi-llega-txt p{color:var(--muted);margin:10px 0 12px;font-size:15px}
 .ejemplo-marca{font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--crit);border:1px dashed var(--crit);border-radius:5px;padding:2px 7px}
 .ejemplo.grande{margin-top:0}
+.asi-llega-txt .nota-avisos{font-size:13.5px;margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0;color:var(--muted)}
+.asi-llega-txt .nota-avisos b{color:var(--ink)}
 @media (max-width: 860px){.asi-llega{grid-template-columns:1fr}}
 
 /* A quién escuchás */
@@ -355,6 +357,8 @@ footer .firma{display:inline-flex;align-items:center;gap:10px}
         <div class="asi-llega-txt">
           <span class="num"><i>3</i>Así te llega el aviso</span>
           <p>Al celular, por WhatsApp o en la pantalla de la app, con el nombre de quien habló, el tema y la cita.</p>
+          <p class="nota-avisos"><b>En esta versión de prueba:</b> cuando actives los avisos, durante 2 minutos te van a llegar notificaciones ficticias al celular, aunque cierres la página, para que veas cómo funciona. Después se cortan solas.</p>
+          <p class="nota-avisos"><b>En la versión completa,</b> los avisos por WhatsApp funcionan de la misma manera: te llegan al instante, sin tener la página abierta. En esta prueba no se mandan WhatsApp.</p>
           <span class="ejemplo-marca">Ejemplo con datos inventados</span>
         </div>
           <div class="ejemplo grande">
@@ -445,6 +449,7 @@ footer .firma{display:inline-flex;align-items:center;gap:10px}
         <ul class="lista-ok">
           <li>No hace falta instalar nada. Entrás con tu celular, solo para la prueba: no se guarda en ningún lado.</li>
           <li>Los mensajes y las personas de la prueba son inventados.</li>
+          <li>Si activás los avisos, durante 2 minutos te llegan notificaciones de ejemplo al celular, aunque cierres la página. Después se cortan solas.</li>
         </ul>
       </div>
       <div class="form">
