@@ -6,22 +6,22 @@
 <title>Radar de Opinión · Muestra</title>
 <meta name="description" content="Radar de Opinión sigue lo que dicen los referentes de la economía uruguaya en X, LinkedIn y otras redes sociales, lo ordena por tema y te avisa al instante. Muestra gratuita con datos de ejemplo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <style>
 /* Mismos colores y tipografías que la aplicación (public/index.html), para que portada y app se vean como una sola cosa. */
 :root{
-  --bg:#f5f7f6; --panel:#ffffff; --ink:#15201d; --muted:#5f6d69; --line:#dce3e0; --soft:#eef2f0;
-  --accent:#0e6655; --accent-ink:#ffffff; --accent-soft:#dff0eb;
+  --bg:#f4f6f9; --panel:#ffffff; --ink:#14213a; --muted:#56627a; --line:#d9dfe8; --soft:#edf1f6;
+  --accent:#0b2f5b; --accent-ink:#ffffff; --accent-soft:#e3eaf4; --oro:#b38a3c; --oro-soft:#f6efe1;
   --crit:#b93c0b; --crit-soft:#fbeadf; --norm:#2b5b9e; --norm-soft:#e6edf8;
-  --up:#b93c0b; --down:#1f7a4c; --flat:#5f6d69;
+  --up:#b93c0b; --down:#1f6f4a; --flat:#5f6d69;
   --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --f-quote:"Source Serif 4",Georgia,serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root{
-  --bg:#0f1513; --panel:#161e1b; --ink:#e3ebe8; --muted:#94a29d; --line:#26322e; --soft:#1c2623;
-  --accent:#4cc0a6; --accent-ink:#0b1310; --accent-soft:#16352e;
+  --bg:#0c1220; --panel:#131b2c; --ink:#e4e9f2; --muted:#9aa5ba; --line:#243049; --soft:#18223a;
+  --accent:#8fb3e6; --accent-ink:#0b1426; --accent-soft:#1a2a47; --oro:#d6b46a; --oro-soft:#2c2617;
   --crit:#f08a5d; --crit-soft:#3a2117; --norm:#86aee8; --norm-soft:#1b2940;
   --up:#f08a5d; --down:#5fcf95; --flat:#94a29d; color-scheme:dark}}
 *{box-sizing:border-box}
@@ -243,6 +243,15 @@ footer .firma{display:inline-flex;align-items:center;gap:10px}
   .datos div{font-size:12.5px}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+/* Estética institucional (propuesta para el Banco Central del Uruguay): azul marino y dorado, títulos con serifa. */
+h1,h2,.titulo-sec,.paso h3,.listo h3{font-family:var(--f-quote);font-weight:600;letter-spacing:-.01em}
+h1 em{color:var(--oro)}
+.top{border-bottom:2px solid var(--oro)}
+.btn{border-radius:6px}
+.sobre{color:var(--oro)}
+.para-bcu{display:inline-flex;align-items:center;gap:8px;font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.para-bcu::before{content:"";width:18px;height:2px;background:var(--oro)}
 </style>
 </head>
 <body>
@@ -268,6 +277,7 @@ footer .firma{display:inline-flex;align-items:center;gap:10px}
   <div class="portada">
     <div class="envoltura">
       <div>
+        <p class="para-bcu">Pensado para el Banco Central del Uruguay</p>
         <p class="sobre">Economía uruguaya · X, LinkedIn y otras redes</p>
         <h1>Enterate al instante de lo que dicen <em>los que mueven la opinión económica.</em></h1>
         <p class="bajada">Radar de Opinión sigue lo que publican en redes sociales economistas, políticos y periodistas, lo ordena por tema y te avisa cuando hablan de inflación, dólar, tasas o impuestos. Siempre con la cita exacta, la hora y el link original.</p>
@@ -474,7 +484,7 @@ footer .firma{display:inline-flex;align-items:center;gap:10px}
 <footer>
   <div class="envoltura">
     <span class="firma">Un desarrollo de <svg class="lab-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930.14 258.00" role="img" aria-label="LAB"><title>LAB</title><rect x="0" y="247" width="123" height="11" class="linea"/><rect x="112" y="123" width="11" height="135" class="linea"/><rect x="112" y="123" width="124" height="11" class="linea"/><rect x="225" y="0" width="11" height="134" class="linea"/><rect x="225" y="0" width="122" height="11" class="linea"/><rect x="336" y="0" width="11" height="124" class="linea"/><rect x="336" y="124" width="11" height="134" fill="#F29045"/><path fill="#F29045" d="M457.0 258.0V138.0H469.55954975452045V246.97181175907076H536.7711890791522V258.0Z M614.7142857142857 258.0 669.5543288228954 138.0H682.0167405101184L736.9539216860255 258.0H723.5886720153275L673.1313375643634 145.30834630583163H678.342593701353L627.8852592503891 258.0ZM636.2626990779546 226.0055083223566 640.0168842054843 215.65728655250868H709.8285474793437L713.6798706741706 226.0055083223566Z M830.7142857142857 258.0V138.0H882.4740749610824Q902.4454316848281 138.0 913.5254221051371 146.0656927314094Q924.6054125254459 154.13138546281883 924.6054125254459 168.8285474793438Q924.6054125254459 178.57712848760627 920.0482576936893 185.2742665549036Q915.4911028619326 191.97140462220094 907.7453478625314 195.42282361393845Q899.99959286313 198.87424260567596 890.6052209316249 198.87424260567596L893.616644713208 194.70290983115794Q905.073907316489 194.70290983115794 913.4196623158903 198.26576457909232Q921.7654173152915 201.8286193270267 926.3454197102143 208.78290025146688Q930.925422105137 215.73718117590707 930.925422105137 225.94860495749012Q930.925422105137 241.22859537779908 919.676877020716 249.61429768889954Q908.428331936295 258.0 885.9026463896538 258.0ZM843.273835468806 247.55464016285475H885.6169800023948Q901.5142857142856 247.55464016285475 909.8915099988025 242.14314453358878Q918.2687342833193 236.73164890432284 918.2687342833193 224.9772242845168Q918.2687342833193 213.2227996647108 909.8915099988025 207.7998802538618Q901.5142857142856 202.3769608430128 885.6169800023948 202.3769608430128H842.0281403424739V191.93160100586755H881.6055801700394Q896.0285714285714 191.93160100586755 903.9886480660998 186.48296012453596Q911.9487247036282 181.0343192432044 911.9487247036282 170.18848042150643Q911.9487247036282 159.34264159980842 903.9886480660998 153.89400071847683Q896.0285714285714 148.44535983714525 881.6055801700394 148.44535983714525H843.273835468806Z"/></svg></span>
-    <span>Radar de Opinión · muestra con datos de ejemplo</span>
+    <span>Radar de Opinión · pensado para el Banco Central del Uruguay · muestra con datos de ejemplo</span>
   </div>
 </footer>
 

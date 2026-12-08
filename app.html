@@ -6,23 +6,23 @@
 <title>Radar de Opinión · Prueba</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 /* Muestra de la app completa: mismas pantallas, colores y letras que public/index.html, con datos inventados.
    Incluye lo que la app real todavía no tiene (ingreso, elegir a quién escuchar) y el pulido pendiente. */
 :root{
-  --bg:#f5f7f6; --panel:#ffffff; --ink:#15201d; --muted:#5f6d69; --line:#dce3e0; --soft:#eef2f0;
-  --accent:#0e6655; --accent-ink:#ffffff; --accent-soft:#dff0eb;
+  --bg:#f4f6f9; --panel:#ffffff; --ink:#14213a; --muted:#56627a; --line:#d9dfe8; --soft:#edf1f6;
+  --accent:#0b2f5b; --accent-ink:#ffffff; --accent-soft:#e3eaf4; --oro:#b38a3c; --oro-soft:#f6efe1;
   --crit:#b93c0b; --crit-soft:#fbeadf; --norm:#2b5b9e; --norm-soft:#e6edf8;
-  --up:#b93c0b; --down:#1f7a4c; --flat:#5f6d69;
+  --up:#b93c0b; --down:#1f6f4a; --flat:#5f6d69;
   --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --f-quote:"Source Serif 4",Georgia,serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root{
-  --bg:#0f1513; --panel:#161e1b; --ink:#e3ebe8; --muted:#94a29d; --line:#26322e; --soft:#1c2623;
-  --accent:#4cc0a6; --accent-ink:#0b1310; --accent-soft:#16352e;
+  --bg:#0c1220; --panel:#131b2c; --ink:#e4e9f2; --muted:#9aa5ba; --line:#243049; --soft:#18223a;
+  --accent:#8fb3e6; --accent-ink:#0b1426; --accent-soft:#1a2a47; --oro:#d6b46a; --oro-soft:#2c2617;
   --crit:#f08a5d; --crit-soft:#3a2117; --norm:#86aee8; --norm-soft:#1b2940;
   --up:#f08a5d; --down:#5fcf95; --flat:#94a29d; color-scheme:dark}}
 *{box-sizing:border-box}
@@ -213,6 +213,15 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
 }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 .nota-tanda{background:var(--accent-soft, #eef6f3);border-radius:8px;padding:8px 10px;font-size:13px}
+
+/* Estética institucional (propuesta para el Banco Central del Uruguay): azul marino y dorado, títulos con serifa. */
+h1,h2,.titulo-sec,.paso h3,.listo h3{font-family:var(--f-quote);font-weight:600;letter-spacing:-.01em}
+h1 em{color:var(--oro)}
+.top{border-bottom:2px solid var(--oro)}
+.btn{border-radius:6px}
+.sobre{color:var(--oro)}
+.para-bcu{display:inline-flex;align-items:center;gap:8px;font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.para-bcu::before{content:"";width:18px;height:2px;background:var(--oro)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-apple.png">
