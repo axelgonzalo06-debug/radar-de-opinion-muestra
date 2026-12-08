@@ -167,8 +167,7 @@ var muestra_mensajes_default = {
         }
       ],
       resumen: "Telechea afirma que, con la tasa real en pesos todav\xEDa alta, en lo que va del a\xF1o ahorrar en pesos rindi\xF3 m\xE1s que el d\xF3lar, y sostiene que la desdolarizaci\xF3n no se impone por decreto sino que se logra con rendimiento y credibilidad.",
-      nivel: "critica",
-      red: "linkedin"
+      nivel: "critica"
     },
     {
       id: "m5",
@@ -219,8 +218,7 @@ var muestra_mensajes_default = {
         }
       ],
       resumen: "Sof\xEDa Echart afirma que las transferencias instant\xE1neas entre bancos ya superan a los cheques en volumen, pero que todav\xEDa falta resolver las comisiones que pagan los comercios chicos.",
-      nivel: "normal",
-      red: "linkedin"
+      nivel: "normal"
     },
     {
       id: "m7",
@@ -289,8 +287,7 @@ var muestra_mensajes_default = {
         }
       ],
       resumen: "Telechea dice que el PIB del trimestre va a mostrar una econom\xEDa que crece poco y estima que el crecimiento se va a mantener cerca del 1% el resto del a\xF1o.",
-      nivel: "normal",
-      red: "linkedin"
+      nivel: "normal"
     },
     {
       id: "m10",
@@ -450,8 +447,7 @@ var muestra_mensajes_default = {
       resumen: "Telechea afirma que el d\xF3lar sigue bajando contra el peso y que, mientras la tasa en pesos siga alta, no espera que cambie la tendencia.",
       nivel: "critica",
       diasAtras: 250,
-      hora: "11:05:33",
-      red: "linkedin"
+      hora: "11:05:33"
     },
     {
       id: "h6",
@@ -591,8 +587,7 @@ var muestra_mensajes_default = {
       resumen: "Telechea dice que ahorrar en pesos sigue rindiendo m\xE1s que en d\xF3lares, pero que la diferencia se viene achicando y hay que estar atentos.",
       nivel: "normal",
       diasAtras: 160,
-      hora: "09:44:50",
-      red: "linkedin"
+      hora: "09:44:50"
     },
     {
       id: "h11",
@@ -682,8 +677,7 @@ var muestra_mensajes_default = {
       resumen: "Sof\xEDa Echart dice que desdolarizar no es obligar a nadie sino lograr que ahorrar en pesos tenga sentido, y que para eso hace falta una inflaci\xF3n baja y estable.",
       nivel: "critica",
       diasAtras: 110,
-      hora: "19:26:14",
-      red: "linkedin"
+      hora: "19:26:14"
     },
     {
       id: "h14",
@@ -764,8 +758,7 @@ var muestra_mensajes_default = {
       resumen: "Bruno Telechea dice que ve el d\xF3lar estable hasta fin de a\xF1o porque el mercado ya tiene descontada la baja de tasas.",
       nivel: "critica",
       diasAtras: 75,
-      hora: "09:21:03",
-      red: "linkedin"
+      hora: "09:21:03"
     },
     {
       id: "h17",
@@ -935,8 +928,7 @@ var muestra_mensajes_default = {
       resumen: "Telechea dice que el d\xF3lar repunt\xF3 por primera vez en meses y avisa que, si el repunte se confirma, cambia la cuenta para los que ahorran en pesos.",
       nivel: "critica",
       diasAtras: 14,
-      hora: "11:16:40",
-      red: "linkedin"
+      hora: "11:16:40"
     },
     {
       id: "h23",
@@ -966,8 +958,7 @@ var muestra_mensajes_default = {
       resumen: "Sof\xEDa Echart dice que, con la baja de tasas, los cr\xE9ditos hipotecarios en unidades indexadas empiezan a ser m\xE1s accesibles.",
       nivel: "critica",
       diasAtras: 12,
-      hora: "18:48:27",
-      red: "linkedin"
+      hora: "18:48:27"
     },
     {
       id: "h24",
@@ -1048,8 +1039,7 @@ var muestra_mensajes_default = {
       resumen: "Telechea dice que esta semana el d\xF3lar volvi\xF3 a subir fuerte en Argentina y que, por ahora, el impacto en Uruguay es acotado.",
       nivel: "critica",
       diasAtras: 4,
-      hora: "10:59:37",
-      red: "linkedin"
+      hora: "10:59:37"
     },
     {
       id: "h27",
