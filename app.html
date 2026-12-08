@@ -6,7 +6,7 @@
 <title>Radar de Opinión · Prueba</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
 <style>
 /* Muestra de la app completa: mismas pantallas, colores y letras que public/index.html, con datos inventados.
    Incluye lo que la app real todavía no tiene (ingreso, elegir a quién escuchar) y el pulido pendiente. */
@@ -15,9 +15,10 @@
   --accent:#0b2f5b; --accent-ink:#ffffff; --accent-soft:#e3eaf4; --oro:#b38a3c; --oro-soft:#f6efe1;
   --crit:#b93c0b; --crit-soft:#fbeadf; --norm:#2b5b9e; --norm-soft:#e6edf8;
   --up:#b93c0b; --down:#1f6f4a; --flat:#5f6d69;
-  --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --f-quote:"Source Serif 4",Georgia,serif;
+  --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-quote:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-tit:"Manrope","Inter",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root{
@@ -217,14 +218,36 @@ th{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;col
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 .nota-tanda{background:var(--accent-soft, #eef6f3);border-radius:8px;padding:8px 10px;font-size:13px}
 
-/* Estética institucional (propuesta para el Banco Central del Uruguay): azul marino y dorado, títulos con serifa. */
-h1,h2,.titulo-sec,.paso h3,.listo h3{font-family:var(--f-quote);font-weight:600;letter-spacing:-.01em}
-h1 em{color:var(--oro)}
-.top{border-bottom:2px solid var(--oro)}
+/* Estética institucional, opción B (elegida por Diego, 08/12/2026): barra azul marino, títulos en Manrope, texto en Inter,
+   tarjetas con una raya de color arriba. Sin letra de máquina de escribir ni mayúsculas espaciadas. No usa logo ni escudo del BCU. */
+h1,h2,h3,.barra h2,.antes h1,.elegir h2,.acceso h1,.marca{font-family:var(--f-tit);font-weight:700;letter-spacing:-.02em}
+.aviso-muestra b,.antes .rot,.campo>span,.dia,th,.ficticio,.panel-cab span,.ref-estado,.ini,.para-bcu{text-transform:none;letter-spacing:0}
+.campo>span{font-size:13px;font-weight:500}
+.dia{font-size:13.5px;font-weight:600}
+th{font-size:12.5px;font-weight:600}
+.ficticio{font-size:11px;font-weight:500;border-style:solid}
+.hora,.contador,.pron,.estado,table{font-variant-numeric:tabular-nums}
+.top{background:#0b2f5b;color:#fff;border-bottom:0}
+.top .marca,.top .marca:visited{color:#fff}
+.top .estado,.top .volver,.top .cuenta,.top .cuenta-top{color:#c9d4e3}
+.top .cuenta .ava{background:rgba(255,255,255,.16);color:#fff}
+.top .punto{background:#8fa6c4}
+.top .punto.on{background:#d6b46a;box-shadow:0 0 0 4px rgba(214,180,106,.28)}
+.top .tabs{gap:4px;padding-bottom:8px}
+.top .tabs button{color:#c9d4e3;border-bottom:0;border-radius:6px;padding:8px 14px}
+.top .tabs button:hover{color:#fff}
+.top .tabs button[aria-selected=true]{background:rgba(255,255,255,.15);color:#fff;font-weight:600}
+.top input[type=text]{border-color:transparent}
+.top .btn{background:#fff;color:#0b2f5b}
+.top .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.top :focus-visible{outline-color:#d6b46a}
 .btn{border-radius:6px}
-.sobre{color:var(--oro)}
-.para-bcu{display:inline-flex;align-items:center;gap:8px;font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
-.para-bcu::before{content:"";width:18px;height:2px;background:var(--oro)}
+.pub{grid-template-columns:1fr;grid-template-rows:3px auto;border-radius:10px}
+.pub>.franja{height:3px}
+.texto{font-family:var(--f-ui)}
+.para-bcu{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--f-ui);color:var(--muted);margin:0 0 14px}
+.para-bcu::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oro)}
+@media (prefers-color-scheme: dark){.top{background:#0e2342}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-apple.png">

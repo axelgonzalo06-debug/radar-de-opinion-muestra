@@ -6,7 +6,7 @@
 <title>Radar de Opinión · Muestra</title>
 <meta name="description" content="Radar de Opinión sigue lo que dicen los referentes de la economía uruguaya en X, lo ordena por tema y te avisa al instante. Muestra gratuita con datos de ejemplo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
 <style>
 /* Mismos colores y tipografías que la aplicación (public/index.html), para que portada y app se vean como una sola cosa. */
 :root{
@@ -14,9 +14,10 @@
   --accent:#0b2f5b; --accent-ink:#ffffff; --accent-soft:#e3eaf4; --oro:#b38a3c; --oro-soft:#f6efe1;
   --crit:#b93c0b; --crit-soft:#fbeadf; --norm:#2b5b9e; --norm-soft:#e6edf8;
   --up:#b93c0b; --down:#1f6f4a; --flat:#5f6d69;
-  --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --f-quote:"Source Serif 4",Georgia,serif;
+  --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-quote:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-tit:"Manrope","Inter",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root{
@@ -247,14 +248,81 @@ footer .firma{display:inline-flex;align-items:center;gap:10px}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 
-/* Estética institucional (propuesta para el Banco Central del Uruguay): azul marino y dorado, títulos con serifa. */
-h1,h2,.titulo-sec,.paso h3,.listo h3{font-family:var(--f-quote);font-weight:600;letter-spacing:-.01em}
-h1 em{color:var(--oro)}
-.top{border-bottom:2px solid var(--oro)}
+/* Estética institucional, opción B (elegida por Diego, 08/12/2026): banda azul marino con título grande, foto con un aviso,
+   títulos en Manrope y texto en Inter, tarjetas con raya de color arriba. Sin letra de máquina de escribir ni mayúsculas
+   espaciadas. No usa logo ni escudo del BCU: la landing es de LAB. */
+h1,h2,h3,h4,.titulo-sec,.paso h3,.listo h3,.marca{font-family:var(--f-tit);font-weight:700;letter-spacing:-.02em}
+.aviso-muestra b,.etq-muestra,.ficticio,.rot,.campo span,.ejemplo-marca,.panel-cab span,.ref-estado,.ini,.noti-app,.cab .red,.num,.pron,.hora{text-transform:none;letter-spacing:0}
+.aviso-muestra b{font-size:13px}
+.ficticio{font-size:11px;border-style:solid}
+.ejemplo .rot,.rot{font-size:12.5px;font-weight:600;text-transform:none;letter-spacing:0}
+.campo span{font-size:13px;font-weight:500}
+.ejemplo-marca{font-size:12px}
+.hora,.pron,.datos b{font-variant-numeric:tabular-nums}
 .btn{border-radius:6px}
-.sobre{color:var(--oro)}
-.para-bcu{display:inline-flex;align-items:center;gap:8px;font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
-.para-bcu::before{content:"";width:18px;height:2px;background:var(--oro)}
+.top{background:#0b2f5b;border-bottom:0;backdrop-filter:none}
+.top .marca{color:#fff}
+.top .punto{background:#d6b46a;box-shadow:0 0 0 4px rgba(214,180,106,.25)}
+.top .etq-muestra{color:#c9d4e3;border-color:rgba(255,255,255,.3)}
+.top nav a.link{color:#c9d4e3}
+.top nav a.link:hover{color:#fff}
+.top .btn{background:#fff;color:#0b2f5b}
+.top :focus-visible,.portada :focus-visible,#registro :focus-visible,#probar :focus-visible{outline-color:#d6b46a}
+.portada{background:#0b2f5b;color:#fff;padding:56px 0 0;position:relative;overflow:hidden}
+.portada .envoltura{display:block;position:relative}
+.radar-fondo{position:absolute;right:-150px;top:-90px;width:580px;height:580px;opacity:.08;pointer-events:none;stroke-width:1.2}
+.heroin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;margin-bottom:48px}
+.portada h1{color:#fff;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.portada .bajada{color:#d6dee9}
+.portada .btn{background:#fff;color:#0b2f5b}
+.portada .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.para-bcu{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--f-ui);color:var(--muted);margin:0 0 16px}
+.portada .para-bcu{color:#c9d4e3}
+.para-bcu::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oro)}
+.portada .para-bcu::before{background:#d6b46a}
+.foto{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#173d6e;box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.noti-foto{position:absolute;left:14px;bottom:14px;width:min(310px,66%);background:rgba(255,255,255,.97);color:#14213a;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.4;box-shadow:0 10px 30px rgba(11,47,91,.3);display:flex;flex-direction:column;gap:2px}
+.noti-foto b{color:#b93c0b}
+.noti-foto .noti-app{color:#56627a;font-size:12px}
+.noti-foto .punto{background:#0b2f5b;box-shadow:none}
+.vitrina{background:var(--bg);border-radius:14px 14px 0 0;padding:20px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;color:var(--ink)}
+.vitrina .pub{border-radius:10px 10px 0 0;border-bottom:0}
+.vitrina .cuerpo{display:flex;flex-direction:column;gap:2px}
+.vitrina .cab:first-child{justify-content:space-between;margin-bottom:6px}
+.vitrina .texto{font-size:15.5px}
+.pub{grid-template-columns:1fr;grid-template-rows:3px auto;border-radius:10px}
+.pub>.franja{height:3px}
+.tag.sin{background:var(--soft);color:var(--muted);font-weight:600}
+.cifras{border-bottom:1px solid var(--line);background:var(--panel)}
+.cifras .envoltura{display:flex;flex-wrap:wrap;gap:12px 48px;padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:14.5px}
+.cifras b{font:800 28px/1 var(--f-tit);color:var(--accent);margin-right:8px;letter-spacing:-.02em}
+.paso{background:var(--soft);border:0;border-radius:12px}
+.alterna .paso{background:var(--soft)}
+.num{font:600 14px var(--f-ui);color:var(--accent);gap:12px}
+.ico-paso{width:44px;height:44px;border-radius:12px;background:var(--panel);color:var(--accent);display:grid;place-items:center;flex:none}
+.ico-paso svg{width:22px;height:22px}
+.asi-llega{background:var(--soft);border:0}
+.nota-version{background:var(--oro-soft);color:var(--ink)}
+.texto,.ejemplo .tw{font-family:var(--f-ui)}
+#registro,#probar{background:#0b2f5b;color:#fff;border:0}
+#registro .titulo-sec,#probar .titulo-sec{color:#fff}
+#registro .intro-sec,#probar .intro-sec,#registro .lista-ok li,#probar .lista-ok li{color:#c9d4e3}
+#registro .intro-sec b,#probar .intro-sec b{color:#fff}
+#registro .lista-ok li::before,#probar .lista-ok li::before{color:#d6b46a}
+#registro .form,#probar .form{background:var(--panel);color:var(--ink);border:0}
+@media (max-width: 860px){
+  .portada{padding-top:32px}
+  .heroin{grid-template-columns:1fr;gap:26px;margin-bottom:28px}
+  .vitrina{grid-template-columns:1fr;padding:12px 12px 0;gap:12px}
+  .vitrina .pub{border-radius:10px;border-bottom:1px solid var(--line)}
+  .vitrina .pub:nth-child(3){display:none}
+  .vitrina .pub:nth-child(2){border-radius:10px 10px 0 0;border-bottom:0}
+  .radar-fondo{display:none}
+  .cifras .envoltura{gap:12px 26px}
+  .cifras b{font-size:22px}
+}
+@media (prefers-color-scheme: dark){.top,.portada,#registro{background:#0e2342}}
 </style>
 </head>
 <body>
@@ -278,49 +346,63 @@ h1 em{color:var(--oro)}
 
 <main>
   <div class="portada">
+    <svg class="radar-fondo" viewBox="0 0 400 400" fill="none" stroke="#ffffff" aria-hidden="true"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="198"/><path d="M200 200L340 60"/><circle cx="292" cy="112" r="5" fill="#d6b46a" stroke="none"/></svg>
     <div class="envoltura">
-      <div>
-        <p class="para-bcu">Pensado para el Banco Central del Uruguay</p>
-        <p class="sobre">Economía uruguaya · lo que se publica en X</p>
-        <h1>Enterate al instante de lo que dicen <em>los que mueven la opinión económica.</em></h1>
-        <p class="bajada">Radar de Opinión sigue lo que publican en X economistas, políticos y periodistas, lo ordena por tema y te avisa cuando hablan de inflación, dólar, tasas o impuestos. Siempre con la cita exacta, la hora y el link original.</p>
-        <div class="ctas">
-          <a class="btn grande" href="app.html">Probar ahora</a>
-          <a class="btn sec grande" href="#como">Cómo funciona</a>
+      <div class="heroin">
+        <div>
+          <p class="para-bcu">Pensado para el Banco Central del Uruguay</p>
+          <h1>Enterate al instante de lo que dicen los que mueven la opinión económica.</h1>
+          <p class="bajada">Radar de Opinión sigue lo que publican en X y en sus blogs economistas, políticos y periodistas, lo ordena por tema y te avisa cuando hablan de inflación, dólar, tasas o impuestos. Siempre con la cita exacta, la hora y el link original.</p>
+          <div class="ctas">
+            <a class="btn grande" href="app.html">Probar ahora</a>
+            <a class="btn sec grande" href="#video">Ver el video</a>
+          </div>
         </div>
-        <div class="datos">
-          <div><b>14</b>temas económicos</div>
-          <div><b>hora exacta</b>al segundo</div>
-          <div><b>cita + link</b>en cada aviso</div>
-        </div>
+        <figure class="foto">
+          <img src="muestra-persona.jpg" alt="Mujer sonriendo mientras lee un aviso en el celular" width="1200" height="900">
+          <div class="noti-foto" aria-hidden="true">
+            <div class="noti-app"><span class="punto"></span>Radar de Opinión<span>ahora</span></div>
+            <b>Crítica · Inflación</b>
+            <span>Valeria Aznárez (ficticia) habló de inflación: “Si el tipo de cambio rebota, el traslado a precios puede sorprender…”</span>
+          </div>
+        </figure>
       </div>
-
-      <div class="escena" aria-label="Ejemplo de aviso con datos inventados">
-        <div class="notif" aria-hidden="true">
-          <span class="ico">!</span>
-          <div><b>Alerta crítica · Inflación</b><small>Valeria Aznárez · hace un momento</small></div>
-        </div>
+      <div class="vitrina" aria-label="Ejemplo de avisos con datos inventados">
         <article class="pub critica">
           <div class="franja"></div>
           <div class="cuerpo">
-            <div class="cab"><span class="hora">09:00:00</span><span class="quien">Valeria Aznárez</span><span class="cargo">Economista jefa, Altamira Análisis</span><span class="ficticio">ficticia</span><span class="red">en X</span></div>
+            <div class="cab"><span class="tag critica">Crítica</span><span class="hora">10:32:11</span></div>
+            <div class="cab"><span class="quien">Valeria Aznárez</span><span class="ficticio">ficticia</span></div>
+            <span class="cargo">Economista jefa, Altamira Análisis · en X</span>
             <p class="texto">El dato de inflación de hoy ya incorpora el piso del dólar. Si el tipo de cambio rebota en el primer trimestre, el traslado a precios puede sorprender al alza.</p>
-            <p class="res">Advierte que, si el dólar rebota a principios de año, la inflación puede subir más de lo esperado.</p>
-            <div class="tags">
-              <span class="tag critica">Crítica</span><span class="tag">Inflación</span><span class="tag">Dólar y tipo de cambio</span><span class="tag pais">Uruguay</span>
-              <span class="pron up">Inflación ↑ sube</span>
-            </div>
+            <div class="tags"><span class="tag">Inflación</span><span class="pron up">Inflación ↑ sube</span></div>
           </div>
         </article>
-        <article class="pub normal debajo" aria-hidden="true">
+        <article class="pub normal">
           <div class="franja"></div>
           <div class="cuerpo">
-            <div class="cab"><span class="hora">08:05:00</span><span class="quien">Sofía Echart</span><span class="cargo">Docente de finanzas</span><span class="ficticio">ficticia</span><span class="red">en X</span></div>
-            <p class="texto">Las transferencias instantáneas entre bancos ya superan a las de cheque en volumen.</p>
+            <div class="cab"><span class="tag normal">Alerta</span><span class="hora">10:32:13</span></div>
+            <div class="cab"><span class="quien">Sofía Echart</span><span class="ficticio">ficticia</span></div>
+            <span class="cargo">Docente de finanzas · en X</span>
+            <p class="texto">Bien que se actualice la franja exenta del IRPF. Era un reclamo justo y le devuelve algo de ingreso a la clase media.</p>
+            <div class="tags"><span class="tag">IRPF</span><span class="tag pais">Uruguay</span></div>
+          </div>
+        </article>
+        <article class="pub">
+          <div class="franja"></div>
+          <div class="cuerpo">
+            <div class="cab"><span class="tag sin">Sin aviso</span><span class="hora">10:32:16</span></div>
+            <div class="cab"><span class="quien">Bruno Telechea</span><span class="ficticio">ficticio</span></div>
+            <span class="cargo">Analista de mercados · en X</span>
+            <p class="texto">El PIB del trimestre va a mostrar una economía que crece poco. Mi estimación: cerca del 1 % el resto del año.</p>
+            <div class="tags"><span class="tag">Crecimiento y PIB</span><span class="pron flat">→ se mantiene</span></div>
           </div>
         </article>
       </div>
     </div>
+  </div>
+  <div class="cifras">
+    <div class="envoltura"><span><b>130+</b>referentes</span><span><b>14</b>temas económicos</span><span><b>al segundo</b>la hora de cada aviso</span><span><b>cita + link</b>en cada aviso</span></div>
   </div>
 
   <section class="alterna" id="como">
@@ -330,7 +412,7 @@ h1 em{color:var(--oro)}
       <p class="intro-sec">Vos elegís a quién seguir. La app hace el resto: lee, entiende y te avisa solo lo que importa.</p>
       <div class="pasos">
         <div class="paso">
-          <div class="num"><i>1</i>Lee</div>
+          <div class="num"><span class="ico-paso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11l5 5v9a1 1 0 0 1-1 1H4z"/><path d="M15 5v5h5M8 13h8M8 17h5"/></svg></span>1 · Lee</div>
           <h3>Sigue a los referentes</h3>
           <p>Lee lo que publican en X los economistas, políticos y periodistas que elijas, apenas lo publican.</p>
           <p class="nota-redes">Por ahora, Radar de Opinión trabaja con X y con los blogs propios de los referentes que tienen uno. A futuro se puede evaluar sumar otras redes sociales, como LinkedIn y Facebook: en esas redes la recolección de datos es más compleja y puede implicar un costo adicional.</p>
@@ -342,7 +424,7 @@ h1 em{color:var(--oro)}
           </div>
         </div>
         <div class="paso">
-          <div class="num"><i>2</i>Entiende</div>
+          <div class="num"><span class="ico-paso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/><path d="M14 7l3-3 3 3"/></svg></span>2 · Entiende</div>
           <h3>Lo ordena por tema</h3>
           <p>Detecta de qué habla, de qué país, qué postura toma y si anticipa que algo sube, baja o se mantiene.</p>
           <div class="ejemplo">
@@ -354,7 +436,7 @@ h1 em{color:var(--oro)}
           </div>
         </div>
         <div class="paso">
-          <div class="num"><i>3</i>Avisa y guarda</div>
+          <div class="num"><span class="ico-paso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>3 · Avisa y guarda</div>
           <h3>Te avisa y arma el historial</h3>
           <p>Si es de Uruguay y es importante, suena al instante. Todo queda guardado para buscar e informar.</p>
           <div class="ejemplo">
@@ -367,7 +449,7 @@ h1 em{color:var(--oro)}
       </div>
       <div class="asi-llega">
         <div class="asi-llega-txt">
-          <span class="num"><i>3</i>Así te llega el aviso</span>
+          <span class="num"><span class="ico-paso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>Así te llega el aviso</span>
           <p>Al celular, por WhatsApp o en la pantalla de la app, con el nombre de quien habló, el tema y la cita.</p>
           <p class="nota-avisos"><b>En esta versión de prueba:</b> cuando actives los avisos, durante 2 minutos te van a llegar notificaciones ficticias al celular, aunque cierres la página, para que veas cómo funciona. Después se cortan solas.</p>
           <p class="nota-avisos"><b>En la versión completa,</b> los avisos por WhatsApp funcionan de la misma manera: te llegan al instante, sin tener la página abierta. En esta prueba no se mandan WhatsApp.</p>
@@ -376,7 +458,7 @@ h1 em{color:var(--oro)}
           <div class="ejemplo grande">
             <span class="rot">Ejemplo · aviso en el celular</span>
             <div class="noti-cel">
-              <div class="noti-app"><span class="punto"></span>RADAR DE OPINIÓN<span>ahora</span></div>
+              <div class="noti-app"><span class="punto"></span>Radar de Opinión<span>ahora</span></div>
               <b>Alerta crítica · Inflación</b>
               <span>Valeria Aznárez <span class="ficticio">ficticia</span> habló de inflación: “El dato de inflación de hoy ya incorpora el piso del dólar…”</span>
             </div>
@@ -399,7 +481,6 @@ h1 em{color:var(--oro)}
   <section id="escuchar">
     <div class="envoltura escuchar">
       <div>
-        <p class="sobre">Vos decidís</p>
         <h2 class="titulo-sec">Leé solo a quien te interesa</h2>
         <p class="intro-sec" style="margin-bottom:0">Radar de Opinión trae una base de más de 130 referentes de la economía uruguaya: economistas, políticos, periodistas y autoridades. Y sumamos los que necesites. De entrada los leés a todos. Si hay alguien que no te interesa, lo apagás y deja de avisarte.</p>
         <ul class="lista-ok">
