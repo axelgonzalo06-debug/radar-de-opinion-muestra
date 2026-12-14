@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radar de Opinión · Muestra</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M32%206c14.9%200%2026%2010.4%2026%2023.5S46.9%2053%2032%2053c-2.6%200-5.1-.3-7.5-.9L12%2058l2.6-10.6C9.3%2043.2%206%2036.8%206%2029.5%206%2016.4%2017.1%206%2032%206z%22%20fill%3D%22%230b2f5b%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229.5%22%20r%3D%2215%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229.5%22%20r%3D%228%22%20opacity%3D%22.75%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M32%2029.5%2045.6%2023%22%20stroke%3D%22%23b38a3c%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229.5%22%20r%3D%223%22%20fill%3D%22%23b38a3c%22%2F%3E%3C%2Fsvg%3E">
 <meta name="description" content="Radar de Opinión sigue lo que dicen los referentes de la economía uruguaya en X, lo ordena por tema y te avisa al instante. Muestra gratuita con datos de ejemplo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
@@ -262,6 +263,7 @@ h1,h2,h3,h4,.titulo-sec,.paso h3,.listo h3,.marca{font-family:var(--f-tit);font-
 .btn{border-radius:6px}
 .top{background:#0b2f5b;border-bottom:0;backdrop-filter:none}
 .top .marca{color:#fff}
+.marca .logo{flex:none;display:block}
 .top .punto{background:#d6b46a;box-shadow:0 0 0 4px rgba(214,180,106,.25)}
 .top .etq-muestra{color:#c9d4e3;border-color:rgba(255,255,255,.3)}
 .top nav a.link{color:#c9d4e3}
@@ -333,7 +335,7 @@ h1,h2,h3,h4,.titulo-sec,.paso h3,.listo h3,.marca{font-family:var(--f-tit);font-
 
 <header class="top">
   <div class="envoltura">
-    <a class="marca" href="#"><span class="punto"></span>Radar de Opinión</a>
+    <a class="marca" href="#"><svg class="logo" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c14.9 0 26 10.4 26 23.5S46.9 53 32 53c-2.6 0-5.1-.3-7.5-.9L12 58l2.6-10.6C9.3 43.2 6 36.8 6 29.5 6 16.4 17.1 6 32 6z" fill="#ffffff"/><g fill="none" stroke="#0b2f5b" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="29.5" r="15" opacity=".45"/><circle cx="32" cy="29.5" r="8" opacity=".75"/></g><path d="M32 29.5 45.6 23" stroke="#b38a3c" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="29.5" r="3" fill="#b38a3c"/></svg>Radar de Opinión</a>
     <span class="etq-muestra">muestra gratuita</span>
     <nav>
       <a class="link" href="#como">Cómo funciona</a>
@@ -361,7 +363,7 @@ h1,h2,h3,h4,.titulo-sec,.paso h3,.listo h3,.marca{font-family:var(--f-tit);font-
         <figure class="foto">
           <img src="muestra-persona.jpg" alt="Mujer sonriendo mientras lee un aviso en el celular" width="1200" height="900">
           <div class="noti-foto" aria-hidden="true">
-            <div class="noti-app"><span class="punto"></span>Radar de Opinión<span>ahora</span></div>
+            <div class="noti-app"><svg class="logo" width="14" height="14" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c14.9 0 26 10.4 26 23.5S46.9 53 32 53c-2.6 0-5.1-.3-7.5-.9L12 58l2.6-10.6C9.3 43.2 6 36.8 6 29.5 6 16.4 17.1 6 32 6z" fill="#0b2f5b"/><g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="29.5" r="15" opacity=".45"/><circle cx="32" cy="29.5" r="8" opacity=".75"/></g><path d="M32 29.5 45.6 23" stroke="#b38a3c" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="29.5" r="3" fill="#b38a3c"/></svg>Radar de Opinión<span>ahora</span></div>
             <b>Crítica · Inflación</b>
             <span>Valeria Aznárez (ficticia) habló de inflación: “Si el tipo de cambio rebota, el traslado a precios puede sorprender…”</span>
           </div>
@@ -458,7 +460,7 @@ h1,h2,h3,h4,.titulo-sec,.paso h3,.listo h3,.marca{font-family:var(--f-tit);font-
           <div class="ejemplo grande">
             <span class="rot">Ejemplo · aviso en el celular</span>
             <div class="noti-cel">
-              <div class="noti-app"><span class="punto"></span>Radar de Opinión<span>ahora</span></div>
+              <div class="noti-app"><svg class="logo" width="14" height="14" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c14.9 0 26 10.4 26 23.5S46.9 53 32 53c-2.6 0-5.1-.3-7.5-.9L12 58l2.6-10.6C9.3 43.2 6 36.8 6 29.5 6 16.4 17.1 6 32 6z" fill="#0b2f5b"/><g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="29.5" r="15" opacity=".45"/><circle cx="32" cy="29.5" r="8" opacity=".75"/></g><path d="M32 29.5 45.6 23" stroke="#b38a3c" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="29.5" r="3" fill="#b38a3c"/></svg>Radar de Opinión<span>ahora</span></div>
               <b>Alerta crítica · Inflación</b>
               <span>Valeria Aznárez <span class="ficticio">ficticia</span> habló de inflación: “El dato de inflación de hoy ya incorpora el piso del dólar…”</span>
             </div>
